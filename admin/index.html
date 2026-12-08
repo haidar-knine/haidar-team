@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HAIDAR TEAM – Admin</title>
+<meta name="description" content="Management for HAIDAR TEAM: attendance, tasks, briefing and reports.">
+<meta name="theme-color" content="#8172F2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HT Admin">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="../shell.css">
+</head>
+<body data-variant="admin">
+<iframe id="app" title="HAIDAR TEAM – Admin" allow="geolocation; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div id="splash" class="layer"><img src="icons/icon-192.png" alt=""><b>HAIDAR TEAM</b><small>Admin</small><div class="bar"><i></i></div></div>
+<div id="setup" class="layer" hidden><div class="card"><img class="logo" src="icons/icon-192.png" alt=""><h1>Set up HAIDAR TEAM – Admin</h1><p>Optional: paste your admin link. It works best on iPhone. Or continue to sign in with Google.</p>
+<input id="linkIn" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…"><div class="err" id="linkErr"></div>
+<button class="btn primary" id="saveLink" type="button">Use this link</button><button class="btn ghost" id="skip" type="button">Continue with Google sign-in</button>
+<div class="small">This icon only opens the app. Your access is still checked by HAIDAR TEAM.</div></div></div>
+<div id="fallback" class="layer" hidden><div class="card"><img class="logo" src="icons/icon-192.png" alt=""><h1>Taking longer than usual</h1><p>Check your connection, or open HAIDAR TEAM in your browser.</p>
+<button class="btn primary" id="retry" type="button">Try again</button><a class="btn" id="openb" target="_blank" rel="noopener">Open in browser</a><button class="btn ghost" id="change" type="button">Change my link</button></div></div>
+<div id="offline" class="layer" hidden><div class="card"><img class="logo" src="icons/icon-192.png" alt=""><h1>You’re offline</h1><p>HAIDAR TEAM needs the internet. It opens again as soon as you’re back online.</p>
+<button class="btn primary" id="retry2" type="button">Try again</button><a class="btn" id="openb2" target="_blank" rel="noopener">Open in browser</a></div></div>
+<script src="../config.js"></script>
+<script src="../shell.js"></script>
+</body>
+</html>
