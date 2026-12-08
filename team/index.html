@@ -18,14 +18,16 @@
 <body data-variant="team">
 <iframe id="app" title="HAIDAR TEAM – Team" allow="geolocation; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <div id="splash" class="layer"><img src="icons/icon-192.png" alt=""><b>HAIDAR TEAM</b><small>KNINE Unit sales team</small><div class="bar"><i></i></div></div>
-<div id="setup" class="layer" hidden><div class="card"><img class="logo" src="icons/icon-192.png" alt=""><h1>Welcome to HAIDAR TEAM</h1><p>Paste the personal link Haidar sent you. It stays on this phone only.</p>
+<div id="setup" class="layer" hidden><div class="card"><img class="logo" src="icons/icon-192.png" alt=""><h1>Welcome to HAIDAR TEAM</h1><p>Paste your personal link, or just open the app. A pasted link stays on this phone only.</p>
 <input id="linkIn" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…"><div class="err" id="linkErr"></div>
-<button class="btn primary" id="saveLink" type="button">Use my personal link</button><button class="btn ghost" id="skip" type="button">Continue without a link</button>
+<button class="btn primary" id="saveLink" type="button">Use my personal link</button><button class="btn ghost" id="skip" type="button">Open the app</button>
 <div class="small">This icon only opens the app. Your access is still checked by HAIDAR TEAM.</div></div></div>
 <div id="fallback" class="layer" hidden><div class="card"><img class="logo" src="icons/icon-192.png" alt=""><h1>Taking longer than usual</h1><p>Check your connection, or open HAIDAR TEAM in your browser.</p>
 <button class="btn primary" id="retry" type="button">Try again</button><a class="btn" id="openb" target="_blank" rel="noopener">Open in browser</a><button class="btn ghost" id="change" type="button">Change my link</button></div></div>
 <div id="offline" class="layer" hidden><div class="card"><img class="logo" src="icons/icon-192.png" alt=""><h1>You’re offline</h1><p>HAIDAR TEAM needs the internet. It opens again as soon as you’re back online.</p>
 <button class="btn primary" id="retry2" type="button">Try again</button><a class="btn" id="openb2" target="_blank" rel="noopener">Open in browser</a></div></div>
+<div id="launch" class="layer" hidden><div class="card"><img class="logo" src="icons/icon-192.png" alt=""><h1>HAIDAR TEAM</h1><p id="launchTxt">Opening…</p>
+<a class="btn primary" id="openb3">Open HAIDAR TEAM</a><button class="btn ghost" id="change2" type="button">Change my link</button></div></div>
 <script src="../config.js"></script>
 <script src="../shell.js"></script>
 </body>
