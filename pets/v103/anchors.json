@@ -1,0 +1,2309 @@
+{
+ "version": 1,
+ "about": "Anchor points for wardrobe overlays, measured on the existing pet art (pets102/art/webp/<species>-<stage>.webp). Coordinates are pixels of that pet image, origin top-left.",
+ "slots": {
+  "head": "top of the skull, between the ears/horns. Hats and crowns sit here.",
+  "eyes": "centre of the eye line. Sunglasses and fish goggles sit here.",
+  "neck": "base of the neck / top of the chest. Scarf, bow tie, necklace and medal hang from here.",
+  "body": "top-centre of the torso where an outfit starts (same point as the neck on most pets). Outfits hang from here.",
+  "back": "centre of the upper back. Capes hang from here; wings are centred here. Drawn BEHIND the pet.",
+  "aura": "centre of the pet. Auras are centred here. Drawn BEHIND the pet.",
+  "cape": "Top-centre of the cape, at the shoulders/neck line. The cape hangs from here BEHIND the pet. Null for fish (fish wear no cape).",
+  "clasp": "Centre of the neck clasp, drawn IN FRONT of the pet over the cape's top edge. Null for fish."
+ },
+ "fields": {
+  "x": "anchor x in pet-image px",
+  "y": "anchor y in pet-image px",
+  "w": "reference width in px for an item in this slot (item display width = w * item.sizeFactor)",
+  "rotation": "degrees clockwise the item is tilted around its pivot",
+  "scale": "w / 100, a convenience multiplier",
+  "h": "cape only: display height in px. The cape is scaled to w by h (not kept at its own aspect), so it can be shortened per pet.",
+  "fadeFrom": "cape only: pet-image y where the cape starts fading out, so its hem never pools under the feet like a skirt.",
+  "fadeTo": "cape only: pet-image y where the cape is fully transparent.",
+  "outfitScale": "multiplier applied to every body outfit's display width for this pet and stage (1.5 on all non-fish pets; fish wear no body outfits)."
+ },
+ "placement": {
+  "formula": "displayWidth = anchor.w * item.sizeFactor * (speciesOverride.fmul or 1); scale the item image to displayWidth keeping aspect; the point (pivotX*itemW, (pivotY - (speciesOverride.dy or 0))*itemH) of the scaled item is placed on (anchor.x, anchor.y); rotate the item by anchor.rotation degrees clockwise around that pivot.",
+  "headphones": "item.headAnchorMode = headCenter: x = (head.x + eyes.x)/2, y = head.y + (eyes.y - head.y)*0.55, w and rotation from the head anchor.",
+  "order": "behind-layer items (aura, then wings, then cape back layer) -> pet -> front-layer items (outfit, neck items, cape clasp, eyes, head items). Only one item per slot should be equipped, except back can hold a cape and wings together (draw wings first).",
+  "mirror": "the art is a single front view; a mirrored view is a horizontal flip of pet + items (negate rotation).",
+  "cape": "Draw the cape back layer first (behind aura is fine either way, but always below the pet): scale the cape image to (cape.w * sizeFactor) by (cape.h * sizeFactor), place its top-centre (pivot 0.5, 0) on (cape.x, cape.y). Then fade the cape's alpha linearly from 1 at fadeFrom to 0 at fadeTo (rows below fadeTo are invisible). Then draw the pet, then the clasp: scale the clasp image to clasp.w * sizeFactor wide, keep aspect, centre it (pivot 0.5, 0.5) on (clasp.x, clasp.y), in front of the pet. Skip both if cape is null.",
+  "outfit": "outfit display width = body.w * item.sizeFactor * pet.outfitScale."
+ },
+ "items": {
+  "hat_cap": {
+   "file": "wardrobe/accessories/hat-cap.webp",
+   "slot": "head",
+   "pivot": [
+    0.5,
+    0.86
+   ],
+   "sizeFactor": 1.0,
+   "layer": "front"
+  },
+  "hat_beanie": {
+   "file": "wardrobe/accessories/hat-beanie.webp",
+   "slot": "head",
+   "pivot": [
+    0.5,
+    0.88
+   ],
+   "sizeFactor": 0.95,
+   "layer": "front"
+  },
+  "hat_crown_gold": {
+   "file": "wardrobe/accessories/hat-crown-gold.webp",
+   "slot": "head",
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "sizeFactor": 0.9,
+   "layer": "front"
+  },
+  "hat_crown_diamond": {
+   "file": "wardrobe/admin/admin-diamond-crown.webp",
+   "slot": "head",
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "sizeFactor": 0.95,
+   "layer": "front"
+  },
+  "head_headphones": {
+   "file": "wardrobe/accessories/head-headphones.webp",
+   "slot": "head",
+   "pivot": [
+    0.5,
+    0.8
+   ],
+   "sizeFactor": 1.12,
+   "layer": "front",
+   "headAnchorMode": "headCenter"
+  },
+  "eyes_sunglasses": {
+   "file": "wardrobe/accessories/eyes-sunglasses.webp",
+   "slot": "eyes",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "sizeFactor": 1.0,
+   "layer": "front"
+  },
+  "neck_scarf": {
+   "file": "wardrobe/accessories/neck-scarf.webp",
+   "slot": "neck",
+   "pivot": [
+    0.5,
+    0.28
+   ],
+   "sizeFactor": 1.25,
+   "layer": "front",
+   "speciesOverrides": {
+    "fish": {
+     "dy": -0.22
+    }
+   }
+  },
+  "neck_bowtie": {
+   "file": "wardrobe/accessories/neck-bowtie.webp",
+   "slot": "neck",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "sizeFactor": 0.8,
+   "layer": "front"
+  },
+  "neck_necklace": {
+   "file": "wardrobe/accessories/neck-necklace.webp",
+   "slot": "neck",
+   "pivot": [
+    0.5,
+    0.05
+   ],
+   "sizeFactor": 1.45,
+   "layer": "front",
+   "speciesOverrides": {
+    "fish": {
+     "dy": -0.4,
+     "fmul": 0.8
+    }
+   }
+  },
+  "neck_medal": {
+   "file": "wardrobe/accessories/neck-medal.webp",
+   "slot": "neck",
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "sizeFactor": 0.8,
+   "layer": "front",
+   "speciesOverrides": {
+    "fish": {
+     "dy": -0.42,
+     "fmul": 0.85
+    }
+   }
+  },
+  "back_cape_blue": {
+   "file": "wardrobe/accessories/back-cape.webp",
+   "slot": "back",
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "sizeFactor": 1.0,
+   "layer": "behind",
+   "anchor": "cape",
+   "z": -1,
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "frontPart": {
+    "file": "wardrobe/accessories/back-cape-clasp.webp",
+    "anchor": "clasp",
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "sizeFactor": 1.0,
+    "layer": "front",
+    "z": 3
+   }
+  },
+  "back_cape_royal": {
+   "file": "wardrobe/admin/admin-royal-cape.webp",
+   "slot": "back",
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "sizeFactor": 1.0,
+   "layer": "behind",
+   "anchor": "cape",
+   "z": -1,
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "frontPart": {
+    "file": "wardrobe/admin/admin-royal-cape-clasp.webp",
+    "anchor": "clasp",
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "sizeFactor": 1.0,
+    "layer": "front",
+    "z": 3
+   }
+  },
+  "back_wings_angel": {
+   "file": "wardrobe/accessories/back-wings-angel.webp",
+   "slot": "back",
+   "pivot": [
+    0.5,
+    0.62
+   ],
+   "sizeFactor": 1.45,
+   "layer": "behind"
+  },
+  "back_wings_dragon": {
+   "file": "wardrobe/accessories/back-wings-dragon.webp",
+   "slot": "back",
+   "pivot": [
+    0.5,
+    0.58
+   ],
+   "sizeFactor": 1.45,
+   "layer": "behind"
+  },
+  "back_wings_golden": {
+   "file": "wardrobe/admin/admin-golden-wings.webp",
+   "slot": "back",
+   "pivot": [
+    0.5,
+    0.62
+   ],
+   "sizeFactor": 1.45,
+   "layer": "behind"
+  },
+  "aura_golden": {
+   "file": "wardrobe/accessories/aura-golden.webp",
+   "slot": "aura",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "sizeFactor": 1.0,
+   "layer": "behind"
+  },
+  "aura_fire": {
+   "file": "wardrobe/admin/admin-fire-aura.webp",
+   "slot": "aura",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "sizeFactor": 1.0,
+   "layer": "behind"
+  },
+  "aura_lightning": {
+   "file": "wardrobe/admin/admin-lightning-aura.webp",
+   "slot": "aura",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "sizeFactor": 1.0,
+   "layer": "behind"
+  },
+  "fish_goggles": {
+   "file": "wardrobe/fish/fish-goggles.webp",
+   "slot": "eyes",
+   "pivot": [
+    0.36,
+    0.5
+   ],
+   "sizeFactor": 1.25,
+   "layer": "front"
+  },
+  "fish_tophat": {
+   "file": "wardrobe/fish/fish-top-hat.webp",
+   "slot": "head",
+   "pivot": [
+    0.5,
+    0.95
+   ],
+   "sizeFactor": 0.7,
+   "layer": "front"
+  },
+  "fish_bowtie": {
+   "file": "wardrobe/fish/fish-bow-tie.webp",
+   "slot": "neck",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "sizeFactor": 0.8,
+   "layer": "front"
+  },
+  "fish_bubblecrown": {
+   "file": "wardrobe/fish/fish-bubble-crown.webp",
+   "slot": "head",
+   "pivot": [
+    0.5,
+    0.95
+   ],
+   "sizeFactor": 0.95,
+   "layer": "front"
+  },
+  "outfit_hoodie": {
+   "file": "wardrobe/outfits/outfit-hoodie.webp",
+   "slot": "body",
+   "pivot": [
+    0.5,
+    0.12
+   ],
+   "sizeFactor": 1.0,
+   "layer": "front",
+   "stageScaleField": "outfitScale"
+  },
+  "outfit_suit": {
+   "file": "wardrobe/outfits/outfit-suit.webp",
+   "slot": "body",
+   "pivot": [
+    0.5,
+    0.12
+   ],
+   "sizeFactor": 1.0,
+   "layer": "front",
+   "stageScaleField": "outfitScale"
+  },
+  "outfit_jersey": {
+   "file": "wardrobe/outfits/outfit-jersey.webp",
+   "slot": "body",
+   "pivot": [
+    0.5,
+    0.12
+   ],
+   "sizeFactor": 1.0,
+   "layer": "front",
+   "stageScaleField": "outfitScale"
+  },
+  "outfit_pajamas": {
+   "file": "wardrobe/outfits/outfit-pajamas.webp",
+   "slot": "body",
+   "pivot": [
+    0.5,
+    0.12
+   ],
+   "sizeFactor": 1.0,
+   "layer": "front",
+   "stageScaleField": "outfitScale"
+  },
+  "outfit_winter": {
+   "file": "wardrobe/outfits/outfit-winter.webp",
+   "slot": "body",
+   "pivot": [
+    0.5,
+    0.12
+   ],
+   "sizeFactor": 1.0,
+   "layer": "front",
+   "stageScaleField": "outfitScale"
+  },
+  "outfit_superhero": {
+   "file": "wardrobe/outfits/outfit-superhero.webp",
+   "slot": "body",
+   "pivot": [
+    0.5,
+    0.12
+   ],
+   "sizeFactor": 1.0,
+   "layer": "front",
+   "stageScaleField": "outfitScale"
+  },
+  "outfit_christmas": {
+   "file": "wardrobe/outfits/outfit-christmas.webp",
+   "slot": "body",
+   "pivot": [
+    0.5,
+    0.12
+   ],
+   "sizeFactor": 1.0,
+   "layer": "front",
+   "stageScaleField": "outfitScale"
+  },
+  "outfit_royal": {
+   "file": "wardrobe/outfits/outfit-royal.webp",
+   "slot": "body",
+   "pivot": [
+    0.5,
+    0.12
+   ],
+   "sizeFactor": 1.0,
+   "layer": "front",
+   "stageScaleField": "outfitScale"
+  }
+ },
+ "pets": {
+  "puppy": {
+   "baby": {
+    "image": "pets102/art/webp/puppy-baby.webp",
+    "imageWidth": 222,
+    "imageHeight": 300,
+    "head": {
+     "x": 104,
+     "y": 30,
+     "w": 118,
+     "rotation": 0,
+     "scale": 1.18
+    },
+    "eyes": {
+     "x": 97,
+     "y": 76,
+     "w": 92,
+     "rotation": 0,
+     "scale": 0.92
+    },
+    "neck": {
+     "x": 100,
+     "y": 150,
+     "w": 70,
+     "rotation": 0,
+     "scale": 0.7
+    },
+    "body": {
+     "x": 102,
+     "y": 150,
+     "w": 160,
+     "rotation": 0,
+     "scale": 1.6
+    },
+    "back": {
+     "x": 108,
+     "y": 175,
+     "w": 230,
+     "rotation": 0,
+     "scale": 2.3
+    },
+    "aura": {
+     "x": 110,
+     "y": 160,
+     "w": 250,
+     "rotation": 0,
+     "scale": 2.5
+    },
+    "cape": {
+     "x": 100,
+     "y": 30.5,
+     "w": 432.0,
+     "h": 298.8,
+     "rotation": 0,
+     "fadeFrom": 223.6,
+     "fadeTo": 289.1
+    },
+    "clasp": {
+     "x": 100,
+     "y": 150,
+     "w": 77.0,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "young": {
+    "image": "pets102/art/webp/puppy-young.webp",
+    "imageWidth": 210,
+    "imageHeight": 300,
+    "head": {
+     "x": 84,
+     "y": 22,
+     "w": 104,
+     "rotation": 0,
+     "scale": 1.04
+    },
+    "eyes": {
+     "x": 82,
+     "y": 60,
+     "w": 84,
+     "rotation": 0,
+     "scale": 0.84
+    },
+    "neck": {
+     "x": 84,
+     "y": 128,
+     "w": 66,
+     "rotation": 0,
+     "scale": 0.66
+    },
+    "body": {
+     "x": 86,
+     "y": 128,
+     "w": 135,
+     "rotation": 0,
+     "scale": 1.35
+    },
+    "back": {
+     "x": 100,
+     "y": 160,
+     "w": 215,
+     "rotation": 0,
+     "scale": 2.15
+    },
+    "aura": {
+     "x": 104,
+     "y": 160,
+     "w": 240,
+     "rotation": 0,
+     "scale": 2.4
+    },
+    "cape": {
+     "x": 84,
+     "y": 27.1,
+     "w": 364.5,
+     "h": 252.1,
+     "rotation": 0,
+     "fadeFrom": 224.6,
+     "fadeTo": 291.1
+    },
+    "clasp": {
+     "x": 84,
+     "y": 128,
+     "w": 72.6,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "teen": {
+    "image": "pets102/art/webp/puppy-teen.webp",
+    "imageWidth": 193,
+    "imageHeight": 300,
+    "head": {
+     "x": 66,
+     "y": 16,
+     "w": 92,
+     "rotation": 0,
+     "scale": 0.92
+    },
+    "eyes": {
+     "x": 64,
+     "y": 44,
+     "w": 74,
+     "rotation": 0,
+     "scale": 0.74
+    },
+    "neck": {
+     "x": 66,
+     "y": 112,
+     "w": 60,
+     "rotation": 0,
+     "scale": 0.6
+    },
+    "body": {
+     "x": 68,
+     "y": 112,
+     "w": 120,
+     "rotation": 0,
+     "scale": 1.2
+    },
+    "back": {
+     "x": 90,
+     "y": 150,
+     "w": 200,
+     "rotation": 0,
+     "scale": 2.0
+    },
+    "aura": {
+     "x": 96,
+     "y": 160,
+     "w": 225,
+     "rotation": 0,
+     "scale": 2.25
+    },
+    "cape": {
+     "x": 66,
+     "y": 22.4,
+     "w": 324.0,
+     "h": 224.1,
+     "rotation": 0,
+     "fadeFrom": 225.2,
+     "fadeTo": 292.1
+    },
+    "clasp": {
+     "x": 66,
+     "y": 112,
+     "w": 66.0,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "adult": {
+    "image": "pets102/art/webp/puppy-adult.webp",
+    "imageWidth": 197,
+    "imageHeight": 300,
+    "head": {
+     "x": 60,
+     "y": 12,
+     "w": 90,
+     "rotation": 0,
+     "scale": 0.9
+    },
+    "eyes": {
+     "x": 57,
+     "y": 40,
+     "w": 72,
+     "rotation": 0,
+     "scale": 0.72
+    },
+    "neck": {
+     "x": 60,
+     "y": 108,
+     "w": 58,
+     "rotation": 0,
+     "scale": 0.58
+    },
+    "body": {
+     "x": 62,
+     "y": 108,
+     "w": 118,
+     "rotation": 0,
+     "scale": 1.18
+    },
+    "back": {
+     "x": 90,
+     "y": 145,
+     "w": 200,
+     "rotation": 0,
+     "scale": 2.0
+    },
+    "aura": {
+     "x": 98,
+     "y": 160,
+     "w": 225,
+     "rotation": 0,
+     "scale": 2.25
+    },
+    "cape": {
+     "x": 60,
+     "y": 19.8,
+     "w": 318.6,
+     "h": 220.4,
+     "rotation": 0,
+     "fadeFrom": 225.7,
+     "fadeTo": 293.1
+    },
+    "clasp": {
+     "x": 60,
+     "y": 108,
+     "w": 63.8,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "legendary": {
+    "image": "pets102/art/webp/puppy-legendary.webp",
+    "imageWidth": 235,
+    "imageHeight": 330,
+    "head": {
+     "x": 72,
+     "y": 22,
+     "w": 96,
+     "rotation": 0,
+     "scale": 0.96
+    },
+    "eyes": {
+     "x": 70,
+     "y": 45,
+     "w": 76,
+     "rotation": 0,
+     "scale": 0.76
+    },
+    "neck": {
+     "x": 72,
+     "y": 118,
+     "w": 62,
+     "rotation": 0,
+     "scale": 0.62
+    },
+    "body": {
+     "x": 74,
+     "y": 120,
+     "w": 128,
+     "rotation": 0,
+     "scale": 1.28
+    },
+    "back": {
+     "x": 105,
+     "y": 160,
+     "w": 230,
+     "rotation": 0,
+     "scale": 2.3
+    },
+    "aura": {
+     "x": 117,
+     "y": 175,
+     "w": 260,
+     "rotation": 0,
+     "scale": 2.6
+    },
+    "cape": {
+     "x": 72,
+     "y": 22.4,
+     "w": 345.6,
+     "h": 239.1,
+     "rotation": 0,
+     "fadeFrom": 248.7,
+     "fadeTo": 322.8
+    },
+    "clasp": {
+     "x": 72,
+     "y": 118,
+     "w": 68.2,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   }
+  },
+  "kitten": {
+   "baby": {
+    "image": "pets102/art/webp/kitten-baby.webp",
+    "imageWidth": 242,
+    "imageHeight": 300,
+    "head": {
+     "x": 92,
+     "y": 36,
+     "w": 120,
+     "rotation": 0,
+     "scale": 1.2
+    },
+    "eyes": {
+     "x": 92,
+     "y": 105,
+     "w": 96,
+     "rotation": 0,
+     "scale": 0.96
+    },
+    "neck": {
+     "x": 92,
+     "y": 150,
+     "w": 66,
+     "rotation": 0,
+     "scale": 0.66
+    },
+    "body": {
+     "x": 92,
+     "y": 150,
+     "w": 140,
+     "rotation": 0,
+     "scale": 1.4
+    },
+    "back": {
+     "x": 110,
+     "y": 180,
+     "w": 240,
+     "rotation": 0,
+     "scale": 2.4
+    },
+    "aura": {
+     "x": 120,
+     "y": 160,
+     "w": 265,
+     "rotation": 0,
+     "scale": 2.65
+    },
+    "cape": {
+     "x": 92,
+     "y": 45.4,
+     "w": 378.0,
+     "h": 261.5,
+     "rotation": 0,
+     "fadeFrom": 223.6,
+     "fadeTo": 289.1
+    },
+    "clasp": {
+     "x": 92,
+     "y": 150,
+     "w": 72.6,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "young": {
+    "image": "pets102/art/webp/kitten-young.webp",
+    "imageWidth": 217,
+    "imageHeight": 300,
+    "head": {
+     "x": 74,
+     "y": 32,
+     "w": 104,
+     "rotation": 0,
+     "scale": 1.04
+    },
+    "eyes": {
+     "x": 73,
+     "y": 88,
+     "w": 86,
+     "rotation": 0,
+     "scale": 0.86
+    },
+    "neck": {
+     "x": 74,
+     "y": 132,
+     "w": 60,
+     "rotation": 0,
+     "scale": 0.6
+    },
+    "body": {
+     "x": 74,
+     "y": 132,
+     "w": 125,
+     "rotation": 0,
+     "scale": 1.25
+    },
+    "back": {
+     "x": 100,
+     "y": 165,
+     "w": 220,
+     "rotation": 0,
+     "scale": 2.2
+    },
+    "aura": {
+     "x": 108,
+     "y": 160,
+     "w": 245,
+     "rotation": 0,
+     "scale": 2.45
+    },
+    "cape": {
+     "x": 74,
+     "y": 38.6,
+     "w": 337.5,
+     "h": 233.5,
+     "rotation": 0,
+     "fadeFrom": 224.6,
+     "fadeTo": 291.1
+    },
+    "clasp": {
+     "x": 74,
+     "y": 132,
+     "w": 66.0,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "teen": {
+    "image": "pets102/art/webp/kitten-teen.webp",
+    "imageWidth": 220,
+    "imageHeight": 300,
+    "head": {
+     "x": 50,
+     "y": 26,
+     "w": 84,
+     "rotation": 0,
+     "scale": 0.84
+    },
+    "eyes": {
+     "x": 50,
+     "y": 68,
+     "w": 70,
+     "rotation": 0,
+     "scale": 0.7
+    },
+    "neck": {
+     "x": 52,
+     "y": 112,
+     "w": 54,
+     "rotation": 0,
+     "scale": 0.54
+    },
+    "body": {
+     "x": 52,
+     "y": 112,
+     "w": 105,
+     "rotation": 0,
+     "scale": 1.05
+    },
+    "back": {
+     "x": 90,
+     "y": 150,
+     "w": 215,
+     "rotation": 0,
+     "scale": 2.15
+    },
+    "aura": {
+     "x": 110,
+     "y": 160,
+     "w": 245,
+     "rotation": 0,
+     "scale": 2.45
+    },
+    "cape": {
+     "x": 52,
+     "y": 33.6,
+     "w": 283.5,
+     "h": 196.1,
+     "rotation": 0,
+     "fadeFrom": 225.2,
+     "fadeTo": 292.1
+    },
+    "clasp": {
+     "x": 52,
+     "y": 112,
+     "w": 59.4,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "adult": {
+    "image": "pets102/art/webp/kitten-adult.webp",
+    "imageWidth": 219,
+    "imageHeight": 300,
+    "head": {
+     "x": 54,
+     "y": 22,
+     "w": 84,
+     "rotation": 0,
+     "scale": 0.84
+    },
+    "eyes": {
+     "x": 55,
+     "y": 61,
+     "w": 70,
+     "rotation": 0,
+     "scale": 0.7
+    },
+    "neck": {
+     "x": 56,
+     "y": 106,
+     "w": 54,
+     "rotation": 0,
+     "scale": 0.54
+    },
+    "body": {
+     "x": 56,
+     "y": 106,
+     "w": 105,
+     "rotation": 0,
+     "scale": 1.05
+    },
+    "back": {
+     "x": 90,
+     "y": 150,
+     "w": 215,
+     "rotation": 0,
+     "scale": 2.15
+    },
+    "aura": {
+     "x": 110,
+     "y": 160,
+     "w": 245,
+     "rotation": 0,
+     "scale": 2.45
+    },
+    "cape": {
+     "x": 56,
+     "y": 27.6,
+     "w": 283.5,
+     "h": 196.1,
+     "rotation": 0,
+     "fadeFrom": 225.7,
+     "fadeTo": 293.1
+    },
+    "clasp": {
+     "x": 56,
+     "y": 106,
+     "w": 59.4,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "legendary": {
+    "image": "pets102/art/webp/kitten-legendary.webp",
+    "imageWidth": 263,
+    "imageHeight": 330,
+    "head": {
+     "x": 84,
+     "y": 26,
+     "w": 100,
+     "rotation": 0,
+     "scale": 1.0
+    },
+    "eyes": {
+     "x": 86,
+     "y": 68,
+     "w": 78,
+     "rotation": 0,
+     "scale": 0.78
+    },
+    "neck": {
+     "x": 86,
+     "y": 118,
+     "w": 60,
+     "rotation": 0,
+     "scale": 0.6
+    },
+    "body": {
+     "x": 86,
+     "y": 118,
+     "w": 125,
+     "rotation": 0,
+     "scale": 1.25
+    },
+    "back": {
+     "x": 120,
+     "y": 160,
+     "w": 255,
+     "rotation": 0,
+     "scale": 2.55
+    },
+    "aura": {
+     "x": 131,
+     "y": 175,
+     "w": 285,
+     "rotation": 0,
+     "scale": 2.85
+    },
+    "cape": {
+     "x": 86,
+     "y": 24.6,
+     "w": 337.5,
+     "h": 233.5,
+     "rotation": 0,
+     "fadeFrom": 249.2,
+     "fadeTo": 323.8
+    },
+    "clasp": {
+     "x": 86,
+     "y": 118,
+     "w": 66.0,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   }
+  },
+  "fish": {
+   "baby": {
+    "image": "pets102/art/webp/fish-baby.webp",
+    "imageWidth": 357,
+    "imageHeight": 300,
+    "head": {
+     "x": 112,
+     "y": 64,
+     "w": 120,
+     "rotation": 0,
+     "scale": 1.2
+    },
+    "eyes": {
+     "x": 87,
+     "y": 160,
+     "w": 70,
+     "rotation": 0,
+     "scale": 0.7
+    },
+    "neck": {
+     "x": 150,
+     "y": 236,
+     "w": 60,
+     "rotation": 0,
+     "scale": 0.6
+    },
+    "body": {
+     "x": 160,
+     "y": 170,
+     "w": 120,
+     "rotation": 0,
+     "scale": 1.2
+    },
+    "back": {
+     "x": 180,
+     "y": 120,
+     "w": 300,
+     "rotation": 0,
+     "scale": 3.0
+    },
+    "aura": {
+     "x": 178,
+     "y": 150,
+     "w": 380,
+     "rotation": 0,
+     "scale": 3.8
+    },
+    "cape": null,
+    "clasp": null,
+    "outfitScale": 1.0
+   },
+   "young": {
+    "image": "pets102/art/webp/fish-young.webp",
+    "imageWidth": 337,
+    "imageHeight": 300,
+    "head": {
+     "x": 108,
+     "y": 56,
+     "w": 112,
+     "rotation": 0,
+     "scale": 1.12
+    },
+    "eyes": {
+     "x": 76,
+     "y": 151,
+     "w": 66,
+     "rotation": 0,
+     "scale": 0.66
+    },
+    "neck": {
+     "x": 140,
+     "y": 226,
+     "w": 56,
+     "rotation": 0,
+     "scale": 0.56
+    },
+    "body": {
+     "x": 150,
+     "y": 160,
+     "w": 115,
+     "rotation": 0,
+     "scale": 1.15
+    },
+    "back": {
+     "x": 170,
+     "y": 110,
+     "w": 290,
+     "rotation": 0,
+     "scale": 2.9
+    },
+    "aura": {
+     "x": 168,
+     "y": 150,
+     "w": 365,
+     "rotation": 0,
+     "scale": 3.65
+    },
+    "cape": null,
+    "clasp": null,
+    "outfitScale": 1.0
+   },
+   "teen": {
+    "image": "pets102/art/webp/fish-teen.webp",
+    "imageWidth": 315,
+    "imageHeight": 300,
+    "head": {
+     "x": 100,
+     "y": 54,
+     "w": 106,
+     "rotation": 0,
+     "scale": 1.06
+    },
+    "eyes": {
+     "x": 70,
+     "y": 150,
+     "w": 62,
+     "rotation": 0,
+     "scale": 0.62
+    },
+    "neck": {
+     "x": 130,
+     "y": 222,
+     "w": 54,
+     "rotation": 0,
+     "scale": 0.54
+    },
+    "body": {
+     "x": 140,
+     "y": 160,
+     "w": 110,
+     "rotation": 0,
+     "scale": 1.1
+    },
+    "back": {
+     "x": 160,
+     "y": 110,
+     "w": 275,
+     "rotation": 0,
+     "scale": 2.75
+    },
+    "aura": {
+     "x": 157,
+     "y": 150,
+     "w": 345,
+     "rotation": 0,
+     "scale": 3.45
+    },
+    "cape": null,
+    "clasp": null,
+    "outfitScale": 1.0
+   },
+   "adult": {
+    "image": "pets102/art/webp/fish-adult.webp",
+    "imageWidth": 301,
+    "imageHeight": 300,
+    "head": {
+     "x": 96,
+     "y": 54,
+     "w": 102,
+     "rotation": 0,
+     "scale": 1.02
+    },
+    "eyes": {
+     "x": 68,
+     "y": 144,
+     "w": 60,
+     "rotation": 0,
+     "scale": 0.6
+    },
+    "neck": {
+     "x": 125,
+     "y": 216,
+     "w": 52,
+     "rotation": 0,
+     "scale": 0.52
+    },
+    "body": {
+     "x": 135,
+     "y": 155,
+     "w": 105,
+     "rotation": 0,
+     "scale": 1.05
+    },
+    "back": {
+     "x": 150,
+     "y": 105,
+     "w": 265,
+     "rotation": 0,
+     "scale": 2.65
+    },
+    "aura": {
+     "x": 150,
+     "y": 150,
+     "w": 330,
+     "rotation": 0,
+     "scale": 3.3
+    },
+    "cape": null,
+    "clasp": null,
+    "outfitScale": 1.0
+   },
+   "legendary": {
+    "image": "pets102/art/webp/fish-legendary.webp",
+    "imageWidth": 335,
+    "imageHeight": 330,
+    "head": {
+     "x": 104,
+     "y": 96,
+     "w": 104,
+     "rotation": 0,
+     "scale": 1.04
+    },
+    "eyes": {
+     "x": 83,
+     "y": 160,
+     "w": 62,
+     "rotation": 0,
+     "scale": 0.62
+    },
+    "neck": {
+     "x": 140,
+     "y": 240,
+     "w": 56,
+     "rotation": 0,
+     "scale": 0.56
+    },
+    "body": {
+     "x": 150,
+     "y": 175,
+     "w": 115,
+     "rotation": 0,
+     "scale": 1.15
+    },
+    "back": {
+     "x": 170,
+     "y": 120,
+     "w": 290,
+     "rotation": 0,
+     "scale": 2.9
+    },
+    "aura": {
+     "x": 167,
+     "y": 165,
+     "w": 365,
+     "rotation": 0,
+     "scale": 3.65
+    },
+    "cape": null,
+    "clasp": null,
+    "outfitScale": 1.0
+   }
+  },
+  "bunny": {
+   "baby": {
+    "image": "pets102/art/webp/bunny-baby.webp",
+    "imageWidth": 211,
+    "imageHeight": 300,
+    "head": {
+     "x": 72,
+     "y": 62,
+     "w": 86,
+     "rotation": 0,
+     "scale": 0.86
+    },
+    "eyes": {
+     "x": 52,
+     "y": 138,
+     "w": 76,
+     "rotation": -8,
+     "scale": 0.76
+    },
+    "neck": {
+     "x": 70,
+     "y": 172,
+     "w": 54,
+     "rotation": 0,
+     "scale": 0.54
+    },
+    "body": {
+     "x": 72,
+     "y": 172,
+     "w": 110,
+     "rotation": 0,
+     "scale": 1.1
+    },
+    "back": {
+     "x": 105,
+     "y": 190,
+     "w": 215,
+     "rotation": 0,
+     "scale": 2.15
+    },
+    "aura": {
+     "x": 105,
+     "y": 160,
+     "w": 240,
+     "rotation": 0,
+     "scale": 2.4
+    },
+    "cape": {
+     "x": 70,
+     "y": 89.8,
+     "w": 297.0,
+     "h": 205.4,
+     "rotation": 0,
+     "fadeFrom": 223.6,
+     "fadeTo": 289.1
+    },
+    "clasp": {
+     "x": 70,
+     "y": 172,
+     "w": 59.4,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "young": {
+    "image": "pets102/art/webp/bunny-young.webp",
+    "imageWidth": 199,
+    "imageHeight": 300,
+    "head": {
+     "x": 62,
+     "y": 58,
+     "w": 80,
+     "rotation": 0,
+     "scale": 0.8
+    },
+    "eyes": {
+     "x": 44,
+     "y": 124,
+     "w": 70,
+     "rotation": -8,
+     "scale": 0.7
+    },
+    "neck": {
+     "x": 60,
+     "y": 160,
+     "w": 50,
+     "rotation": 0,
+     "scale": 0.5
+    },
+    "body": {
+     "x": 62,
+     "y": 160,
+     "w": 100,
+     "rotation": 0,
+     "scale": 1.0
+    },
+    "back": {
+     "x": 100,
+     "y": 185,
+     "w": 205,
+     "rotation": 0,
+     "scale": 2.05
+    },
+    "aura": {
+     "x": 100,
+     "y": 160,
+     "w": 230,
+     "rotation": 0,
+     "scale": 2.3
+    },
+    "cape": {
+     "x": 60,
+     "y": 85.3,
+     "w": 270.0,
+     "h": 186.8,
+     "rotation": 0,
+     "fadeFrom": 224.6,
+     "fadeTo": 291.1
+    },
+    "clasp": {
+     "x": 60,
+     "y": 160,
+     "w": 55.0,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "teen": {
+    "image": "pets102/art/webp/bunny-teen.webp",
+    "imageWidth": 173,
+    "imageHeight": 300,
+    "head": {
+     "x": 50,
+     "y": 52,
+     "w": 70,
+     "rotation": 0,
+     "scale": 0.7
+    },
+    "eyes": {
+     "x": 36,
+     "y": 108,
+     "w": 62,
+     "rotation": -8,
+     "scale": 0.62
+    },
+    "neck": {
+     "x": 48,
+     "y": 146,
+     "w": 46,
+     "rotation": 0,
+     "scale": 0.46
+    },
+    "body": {
+     "x": 50,
+     "y": 146,
+     "w": 88,
+     "rotation": 0,
+     "scale": 0.88
+    },
+    "back": {
+     "x": 85,
+     "y": 175,
+     "w": 180,
+     "rotation": 0,
+     "scale": 1.8
+    },
+    "aura": {
+     "x": 86,
+     "y": 160,
+     "w": 205,
+     "rotation": 0,
+     "scale": 2.05
+    },
+    "cape": {
+     "x": 48,
+     "y": 80.3,
+     "w": 237.6,
+     "h": 164.4,
+     "rotation": 0,
+     "fadeFrom": 225.7,
+     "fadeTo": 293.1
+    },
+    "clasp": {
+     "x": 48,
+     "y": 146,
+     "w": 50.6,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "adult": {
+    "image": "pets102/art/webp/bunny-adult.webp",
+    "imageWidth": 184,
+    "imageHeight": 300,
+    "head": {
+     "x": 52,
+     "y": 52,
+     "w": 72,
+     "rotation": 0,
+     "scale": 0.72
+    },
+    "eyes": {
+     "x": 38,
+     "y": 110,
+     "w": 64,
+     "rotation": -8,
+     "scale": 0.64
+    },
+    "neck": {
+     "x": 50,
+     "y": 148,
+     "w": 46,
+     "rotation": 0,
+     "scale": 0.46
+    },
+    "body": {
+     "x": 52,
+     "y": 148,
+     "w": 90,
+     "rotation": 0,
+     "scale": 0.9
+    },
+    "back": {
+     "x": 90,
+     "y": 180,
+     "w": 190,
+     "rotation": 0,
+     "scale": 1.9
+    },
+    "aura": {
+     "x": 92,
+     "y": 160,
+     "w": 215,
+     "rotation": 0,
+     "scale": 2.15
+    },
+    "cape": {
+     "x": 50,
+     "y": 80.8,
+     "w": 243.0,
+     "h": 168.1,
+     "rotation": 0,
+     "fadeFrom": 225.7,
+     "fadeTo": 293.1
+    },
+    "clasp": {
+     "x": 50,
+     "y": 148,
+     "w": 50.6,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "legendary": {
+    "image": "pets102/art/webp/bunny-legendary.webp",
+    "imageWidth": 235,
+    "imageHeight": 330,
+    "head": {
+     "x": 96,
+     "y": 52,
+     "w": 84,
+     "rotation": 0,
+     "scale": 0.84
+    },
+    "eyes": {
+     "x": 72,
+     "y": 121,
+     "w": 74,
+     "rotation": -6,
+     "scale": 0.74
+    },
+    "neck": {
+     "x": 92,
+     "y": 164,
+     "w": 54,
+     "rotation": 0,
+     "scale": 0.54
+    },
+    "body": {
+     "x": 94,
+     "y": 164,
+     "w": 105,
+     "rotation": 0,
+     "scale": 1.05
+    },
+    "back": {
+     "x": 120,
+     "y": 190,
+     "w": 235,
+     "rotation": 0,
+     "scale": 2.35
+    },
+    "aura": {
+     "x": 118,
+     "y": 175,
+     "w": 265,
+     "rotation": 0,
+     "scale": 2.65
+    },
+    "cape": {
+     "x": 92,
+     "y": 85.6,
+     "w": 283.5,
+     "h": 196.1,
+     "rotation": 0,
+     "fadeFrom": 249.2,
+     "fadeTo": 323.8
+    },
+    "clasp": {
+     "x": 92,
+     "y": 164,
+     "w": 59.4,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   }
+  },
+  "panda": {
+   "baby": {
+    "image": "pets102/art/webp/panda-baby.webp",
+    "imageWidth": 272,
+    "imageHeight": 300,
+    "head": {
+     "x": 128,
+     "y": 22,
+     "w": 140,
+     "rotation": 0,
+     "scale": 1.4
+    },
+    "eyes": {
+     "x": 121,
+     "y": 106,
+     "w": 116,
+     "rotation": 0,
+     "scale": 1.16
+    },
+    "neck": {
+     "x": 124,
+     "y": 160,
+     "w": 80,
+     "rotation": 0,
+     "scale": 0.8
+    },
+    "body": {
+     "x": 126,
+     "y": 158,
+     "w": 175,
+     "rotation": 0,
+     "scale": 1.75
+    },
+    "back": {
+     "x": 135,
+     "y": 180,
+     "w": 280,
+     "rotation": 0,
+     "scale": 2.8
+    },
+    "aura": {
+     "x": 136,
+     "y": 160,
+     "w": 300,
+     "rotation": 0,
+     "scale": 3.0
+    },
+    "cape": {
+     "x": 124,
+     "y": 29.3,
+     "w": 472.5,
+     "h": 326.8,
+     "rotation": 0,
+     "fadeFrom": 177.8,
+     "fadeTo": 288.2
+    },
+    "clasp": {
+     "x": 124,
+     "y": 160,
+     "w": 88.0,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "young": {
+    "image": "pets102/art/webp/panda-young.webp",
+    "imageWidth": 236,
+    "imageHeight": 300,
+    "head": {
+     "x": 86,
+     "y": 18,
+     "w": 120,
+     "rotation": 0,
+     "scale": 1.2
+    },
+    "eyes": {
+     "x": 81,
+     "y": 94,
+     "w": 100,
+     "rotation": 0,
+     "scale": 1.0
+    },
+    "neck": {
+     "x": 84,
+     "y": 146,
+     "w": 72,
+     "rotation": 0,
+     "scale": 0.72
+    },
+    "body": {
+     "x": 86,
+     "y": 146,
+     "w": 155,
+     "rotation": 0,
+     "scale": 1.55
+    },
+    "back": {
+     "x": 115,
+     "y": 170,
+     "w": 245,
+     "rotation": 0,
+     "scale": 2.45
+    },
+    "aura": {
+     "x": 118,
+     "y": 160,
+     "w": 265,
+     "rotation": 0,
+     "scale": 2.65
+    },
+    "cape": {
+     "x": 84,
+     "y": 30.2,
+     "w": 418.5,
+     "h": 289.5,
+     "rotation": 0,
+     "fadeFrom": 224.6,
+     "fadeTo": 291.1
+    },
+    "clasp": {
+     "x": 84,
+     "y": 146,
+     "w": 79.2,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "teen": {
+    "image": "pets102/art/webp/panda-teen.webp",
+    "imageWidth": 214,
+    "imageHeight": 300,
+    "head": {
+     "x": 74,
+     "y": 16,
+     "w": 104,
+     "rotation": 0,
+     "scale": 1.04
+    },
+    "eyes": {
+     "x": 68,
+     "y": 84,
+     "w": 88,
+     "rotation": 0,
+     "scale": 0.88
+    },
+    "neck": {
+     "x": 72,
+     "y": 134,
+     "w": 66,
+     "rotation": 0,
+     "scale": 0.66
+    },
+    "body": {
+     "x": 74,
+     "y": 134,
+     "w": 140,
+     "rotation": 0,
+     "scale": 1.4
+    },
+    "back": {
+     "x": 105,
+     "y": 160,
+     "w": 225,
+     "rotation": 0,
+     "scale": 2.25
+    },
+    "aura": {
+     "x": 107,
+     "y": 160,
+     "w": 245,
+     "rotation": 0,
+     "scale": 2.45
+    },
+    "cape": {
+     "x": 72,
+     "y": 29.4,
+     "w": 378.0,
+     "h": 261.5,
+     "rotation": 0,
+     "fadeFrom": 225.2,
+     "fadeTo": 292.1
+    },
+    "clasp": {
+     "x": 72,
+     "y": 134,
+     "w": 72.6,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "adult": {
+    "image": "pets102/art/webp/panda-adult.webp",
+    "imageWidth": 215,
+    "imageHeight": 300,
+    "head": {
+     "x": 72,
+     "y": 16,
+     "w": 104,
+     "rotation": 0,
+     "scale": 1.04
+    },
+    "eyes": {
+     "x": 68,
+     "y": 80,
+     "w": 86,
+     "rotation": 0,
+     "scale": 0.86
+    },
+    "neck": {
+     "x": 72,
+     "y": 130,
+     "w": 66,
+     "rotation": 0,
+     "scale": 0.66
+    },
+    "body": {
+     "x": 74,
+     "y": 130,
+     "w": 140,
+     "rotation": 0,
+     "scale": 1.4
+    },
+    "back": {
+     "x": 105,
+     "y": 160,
+     "w": 225,
+     "rotation": 0,
+     "scale": 2.25
+    },
+    "aura": {
+     "x": 107,
+     "y": 160,
+     "w": 245,
+     "rotation": 0,
+     "scale": 2.45
+    },
+    "cape": {
+     "x": 72,
+     "y": 25.4,
+     "w": 378.0,
+     "h": 261.5,
+     "rotation": 0,
+     "fadeFrom": 225.7,
+     "fadeTo": 293.1
+    },
+    "clasp": {
+     "x": 72,
+     "y": 130,
+     "w": 72.6,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "legendary": {
+    "image": "pets102/art/webp/panda-legendary.webp",
+    "imageWidth": 257,
+    "imageHeight": 330,
+    "head": {
+     "x": 90,
+     "y": 24,
+     "w": 110,
+     "rotation": 0,
+     "scale": 1.1
+    },
+    "eyes": {
+     "x": 84,
+     "y": 85,
+     "w": 90,
+     "rotation": 0,
+     "scale": 0.9
+    },
+    "neck": {
+     "x": 88,
+     "y": 136,
+     "w": 68,
+     "rotation": 0,
+     "scale": 0.68
+    },
+    "body": {
+     "x": 90,
+     "y": 136,
+     "w": 145,
+     "rotation": 0,
+     "scale": 1.45
+    },
+    "back": {
+     "x": 125,
+     "y": 170,
+     "w": 260,
+     "rotation": 0,
+     "scale": 2.6
+    },
+    "aura": {
+     "x": 128,
+     "y": 175,
+     "w": 285,
+     "rotation": 0,
+     "scale": 2.85
+    },
+    "cape": {
+     "x": 88,
+     "y": 27.7,
+     "w": 391.5,
+     "h": 270.8,
+     "rotation": 0,
+     "fadeFrom": 249.2,
+     "fadeTo": 323.8
+    },
+    "clasp": {
+     "x": 88,
+     "y": 136,
+     "w": 74.8,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   }
+  },
+  "dragon": {
+   "baby": {
+    "image": "pets102/art/webp/dragon-baby.webp",
+    "imageWidth": 257,
+    "imageHeight": 300,
+    "head": {
+     "x": 72,
+     "y": 30,
+     "w": 100,
+     "rotation": -10,
+     "scale": 1.0
+    },
+    "eyes": {
+     "x": 66,
+     "y": 90,
+     "w": 84,
+     "rotation": -10,
+     "scale": 0.84
+    },
+    "neck": {
+     "x": 76,
+     "y": 136,
+     "w": 56,
+     "rotation": 0,
+     "scale": 0.56
+    },
+    "body": {
+     "x": 78,
+     "y": 136,
+     "w": 105,
+     "rotation": 0,
+     "scale": 1.05
+    },
+    "back": {
+     "x": 120,
+     "y": 150,
+     "w": 250,
+     "rotation": 0,
+     "scale": 2.5
+    },
+    "aura": {
+     "x": 128,
+     "y": 160,
+     "w": 280,
+     "rotation": 0,
+     "scale": 2.8
+    },
+    "cape": {
+     "x": 76,
+     "y": 57.6,
+     "w": 283.5,
+     "h": 196.1,
+     "rotation": 0,
+     "fadeFrom": 223.1,
+     "fadeTo": 288.2
+    },
+    "clasp": {
+     "x": 76,
+     "y": 136,
+     "w": 61.6,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "young": {
+    "image": "pets102/art/webp/dragon-young.webp",
+    "imageWidth": 255,
+    "imageHeight": 300,
+    "head": {
+     "x": 66,
+     "y": 26,
+     "w": 92,
+     "rotation": -10,
+     "scale": 0.92
+    },
+    "eyes": {
+     "x": 62,
+     "y": 86,
+     "w": 78,
+     "rotation": -10,
+     "scale": 0.78
+    },
+    "neck": {
+     "x": 70,
+     "y": 130,
+     "w": 52,
+     "rotation": 0,
+     "scale": 0.52
+    },
+    "body": {
+     "x": 72,
+     "y": 130,
+     "w": 100,
+     "rotation": 0,
+     "scale": 1.0
+    },
+    "back": {
+     "x": 120,
+     "y": 145,
+     "w": 250,
+     "rotation": 0,
+     "scale": 2.5
+    },
+    "aura": {
+     "x": 127,
+     "y": 160,
+     "w": 280,
+     "rotation": 0,
+     "scale": 2.8
+    },
+    "cape": {
+     "x": 70,
+     "y": 55.3,
+     "w": 270.0,
+     "h": 186.8,
+     "rotation": 0,
+     "fadeFrom": 224.9,
+     "fadeTo": 291.1
+    },
+    "clasp": {
+     "x": 70,
+     "y": 130,
+     "w": 57.2,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "teen": {
+    "image": "pets102/art/webp/dragon-teen.webp",
+    "imageWidth": 253,
+    "imageHeight": 300,
+    "head": {
+     "x": 60,
+     "y": 24,
+     "w": 86,
+     "rotation": -10,
+     "scale": 0.86
+    },
+    "eyes": {
+     "x": 56,
+     "y": 74,
+     "w": 72,
+     "rotation": -10,
+     "scale": 0.72
+    },
+    "neck": {
+     "x": 64,
+     "y": 122,
+     "w": 50,
+     "rotation": 0,
+     "scale": 0.5
+    },
+    "body": {
+     "x": 66,
+     "y": 122,
+     "w": 95,
+     "rotation": 0,
+     "scale": 0.95
+    },
+    "back": {
+     "x": 120,
+     "y": 140,
+     "w": 250,
+     "rotation": 0,
+     "scale": 2.5
+    },
+    "aura": {
+     "x": 126,
+     "y": 160,
+     "w": 280,
+     "rotation": 0,
+     "scale": 2.8
+    },
+    "cape": {
+     "x": 64,
+     "y": 51.0,
+     "w": 256.5,
+     "h": 177.4,
+     "rotation": 0,
+     "fadeFrom": 225.4,
+     "fadeTo": 292.1
+    },
+    "clasp": {
+     "x": 64,
+     "y": 122,
+     "w": 55.0,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "adult": {
+    "image": "pets102/art/webp/dragon-adult.webp",
+    "imageWidth": 209,
+    "imageHeight": 300,
+    "head": {
+     "x": 58,
+     "y": 52,
+     "w": 76,
+     "rotation": -8,
+     "scale": 0.76
+    },
+    "eyes": {
+     "x": 40,
+     "y": 91,
+     "w": 54,
+     "rotation": 0,
+     "scale": 0.54
+    },
+    "neck": {
+     "x": 60,
+     "y": 128,
+     "w": 46,
+     "rotation": 0,
+     "scale": 0.46
+    },
+    "body": {
+     "x": 62,
+     "y": 128,
+     "w": 88,
+     "rotation": 0,
+     "scale": 0.88
+    },
+    "back": {
+     "x": 105,
+     "y": 145,
+     "w": 215,
+     "rotation": 0,
+     "scale": 2.15
+    },
+    "aura": {
+     "x": 104,
+     "y": 160,
+     "w": 235,
+     "rotation": 0,
+     "scale": 2.35
+    },
+    "cape": {
+     "x": 60,
+     "y": 62.3,
+     "w": 237.6,
+     "h": 164.4,
+     "rotation": 0,
+     "fadeFrom": 225.7,
+     "fadeTo": 293.1
+    },
+    "clasp": {
+     "x": 60,
+     "y": 128,
+     "w": 50.6,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   },
+   "legendary": {
+    "image": "pets102/art/webp/dragon-legendary.webp",
+    "imageWidth": 216,
+    "imageHeight": 240,
+    "head": {
+     "x": 70,
+     "y": 22,
+     "w": 72,
+     "rotation": 0,
+     "scale": 0.72
+    },
+    "eyes": {
+     "x": 66,
+     "y": 52,
+     "w": 60,
+     "rotation": 0,
+     "scale": 0.6
+    },
+    "neck": {
+     "x": 72,
+     "y": 92,
+     "w": 44,
+     "rotation": 0,
+     "scale": 0.44
+    },
+    "body": {
+     "x": 74,
+     "y": 92,
+     "w": 85,
+     "rotation": 0,
+     "scale": 0.85
+    },
+    "back": {
+     "x": 108,
+     "y": 110,
+     "w": 220,
+     "rotation": 0,
+     "scale": 2.2
+    },
+    "aura": {
+     "x": 108,
+     "y": 125,
+     "w": 240,
+     "rotation": 0,
+     "scale": 2.4
+    },
+    "cape": {
+     "x": 72,
+     "y": 28.5,
+     "w": 229.5,
+     "h": 158.7,
+     "rotation": 0,
+     "fadeFrom": 181.4,
+     "fadeTo": 235.6
+    },
+    "clasp": {
+     "x": 72,
+     "y": 92,
+     "w": 48.4,
+     "rotation": 0
+    },
+    "outfitScale": 1.5
+   }
+  },
+  "lion": {
+   "single": {
+    "image": "pet-assets/lion/base-a.webp",
+    "imageWidth": 260,
+    "imageHeight": 300,
+    "head": {
+     "x": 60,
+     "y": 39,
+     "w": 72,
+     "rotation": 0,
+     "scale": 0.72
+    },
+    "eyes": {
+     "x": 56.5,
+     "y": 60,
+     "w": 66,
+     "rotation": 0,
+     "scale": 0.66
+    },
+    "neck": {
+     "x": 56,
+     "y": 132,
+     "w": 76,
+     "rotation": 0,
+     "scale": 0.76
+    },
+    "body": {
+     "x": 65,
+     "y": 130,
+     "w": 150,
+     "rotation": 0,
+     "scale": 1.5
+    },
+    "back": {
+     "x": 137,
+     "y": 140,
+     "w": 255,
+     "rotation": 0,
+     "scale": 2.55
+    },
+    "aura": {
+     "x": 128,
+     "y": 150,
+     "w": 350,
+     "rotation": 0,
+     "scale": 3.5
+    },
+    "cape": {
+     "x": 62,
+     "y": 65,
+     "w": 340,
+     "rotation": 0,
+     "scale": 3.4,
+     "h": 235,
+     "fadeFrom": 250,
+     "fadeTo": 292
+    },
+    "clasp": {
+     "x": 57,
+     "y": 130,
+     "w": 80,
+     "rotation": 0,
+     "scale": 0.8
+    },
+    "outfitScale": 1.5
+   }
+  }
+ }
+}

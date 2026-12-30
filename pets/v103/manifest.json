@@ -1,0 +1,4812 @@
+{
+ "version": 1,
+ "generated": "2026-12-30",
+ "pack": "Pet RPG starter wardrobe, rooms and props",
+ "style": "Semi-realistic painted style matching the existing pet art; UI direction: concept 3 (Pokemon-style evolution).",
+ "rarities": [
+  "Common",
+  "Uncommon",
+  "Rare",
+  "Epic",
+  "Legendary",
+  "Mythic",
+  "Exclusive"
+ ],
+ "rules": "All items are earned or unlocked (XP stage, achievement, event) or admin-only. No paid items, no loot boxes.",
+ "stages": {
+  "baby": 0,
+  "young": 300,
+  "teen": 1000,
+  "adult": 2500,
+  "legendary": 5000
+ },
+ "legacyBackgroundMap": {
+  "bg_sunny": "bedroom",
+  "bg_candy": "bedroom",
+  "bg_night": "bedroom (night variant)",
+  "bg_ocean": "underwater",
+  "bg_forest": "japanese",
+  "bg_sunset": "tropical",
+  "bg_space": "space",
+  "bg_royal": "castle"
+ },
+ "anchors": "anchors.json",
+ "loading": "Each file is independent; load only the equipped items, the current room and visible props.",
+ "counts": {
+  "hats": 6,
+  "accessories": 11,
+  "clothing": 10,
+  "effects": 3,
+  "backgrounds": 20,
+  "beds": 3,
+  "furniture": 5,
+  "toys": 1,
+  "total": 59
+ },
+ "items": [
+  {
+   "id": "hat-cap",
+   "name": "Red Cap",
+   "category": "hats",
+   "rarity": "Common",
+   "unlock": {
+    "type": "default",
+    "note": "Owned from the start"
+   },
+   "slot": "head",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/accessories/hat-cap.webp",
+   "bytes": 21216,
+   "size": [
+    232,
+    211
+   ],
+   "layer": "front",
+   "notes": "Classic cap; on fish use the Tiny Top Hat instead.",
+   "anchorItem": "hat_cap"
+  },
+  {
+   "id": "hat-beanie",
+   "name": "Teal Beanie",
+   "category": "hats",
+   "rarity": "Common",
+   "unlock": {
+    "type": "stage",
+    "stage": "young",
+    "xp": 300
+   },
+   "slot": "head",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/accessories/hat-beanie.webp",
+   "bytes": 25046,
+   "size": [
+    229,
+    249
+   ],
+   "layer": "front",
+   "notes": "Cosy beanie.",
+   "anchorItem": "hat_beanie"
+  },
+  {
+   "id": "eyes-sunglasses",
+   "name": "Sunglasses",
+   "category": "accessories",
+   "rarity": "Uncommon",
+   "unlock": {
+    "type": "achievement",
+    "id": "level_5",
+    "title": "Level 5"
+   },
+   "slot": "eyes",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/accessories/eyes-sunglasses.webp",
+   "bytes": 14992,
+   "size": [
+    309,
+    110
+   ],
+   "layer": "front",
+   "notes": "On fish, the Goggles are the equivalent.",
+   "anchorItem": "eyes_sunglasses"
+  },
+  {
+   "id": "hat-crown-gold",
+   "name": "Gold Crown",
+   "category": "hats",
+   "rarity": "Epic",
+   "unlock": {
+    "type": "stage",
+    "stage": "adult",
+    "xp": 2500
+   },
+   "slot": "head",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/accessories/hat-crown-gold.webp",
+   "bytes": 25286,
+   "size": [
+    283,
+    205
+   ],
+   "layer": "front",
+   "notes": "On fish, the Bubble Crown is the equivalent.",
+   "anchorItem": "hat_crown_gold"
+  },
+  {
+   "id": "head-headphones",
+   "name": "Headphones",
+   "category": "accessories",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "achievement",
+    "id": "training_3",
+    "title": "Training champion"
+   },
+   "slot": "head",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/accessories/head-headphones.webp",
+   "bytes": 25474,
+   "size": [
+    255,
+    242
+   ],
+   "layer": "front",
+   "notes": "Uses headAnchorMode headCenter.",
+   "anchorItem": "head_headphones"
+  },
+  {
+   "id": "neck-scarf",
+   "name": "Red Scarf",
+   "category": "accessories",
+   "rarity": "Common",
+   "unlock": {
+    "type": "achievement",
+    "id": "care_10",
+    "title": "Pet carer"
+   },
+   "slot": "neck",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/accessories/neck-scarf.webp",
+   "bytes": 24598,
+   "size": [
+    274,
+    294
+   ],
+   "layer": "front",
+   "anchorItem": "neck_scarf"
+  },
+  {
+   "id": "neck-bowtie",
+   "name": "Red Bow Tie",
+   "category": "accessories",
+   "rarity": "Uncommon",
+   "unlock": {
+    "type": "achievement",
+    "id": "meetings_5",
+    "title": "Meeting master"
+   },
+   "slot": "neck",
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/accessories/neck-bowtie.webp",
+   "bytes": 22200,
+   "size": [
+    238,
+    139
+   ],
+   "layer": "front",
+   "notes": "Fish uses the Fish Bow Tie.",
+   "anchorItem": "neck_bowtie"
+  },
+  {
+   "id": "back-cape-blue",
+   "name": "Hero Cape",
+   "category": "clothing",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "achievement",
+    "id": "tasks_10",
+    "title": "Task hero"
+   },
+   "slot": "body",
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "layer": "pet",
+   "notes": "Dressed version of the pet: the file replaces the base pet image when equipped. Only one body outfit at a time. Accessories still layer from anchors.json.",
+   "z": -1,
+   "type": "dressed",
+   "files": {
+    "puppy": {
+     "baby": {
+      "file": "wardrobe/dressed/cape-hero/puppy-baby.webp",
+      "bytes": 30126,
+      "size": [
+       291,
+       336
+      ],
+      "offset": [
+       -10,
+       0
+      ],
+      "baseSize": [
+       222,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/cape-hero/puppy-young.webp",
+      "bytes": 28400,
+      "size": [
+       257,
+       318
+      ],
+      "offset": [
+       -7,
+       0
+      ],
+      "baseSize": [
+       210,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/cape-hero/puppy-teen.webp",
+      "bytes": 26100,
+      "size": [
+       240,
+       301
+      ],
+      "offset": [
+       -1,
+       0
+      ],
+      "baseSize": [
+       193,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/cape-hero/puppy-adult.webp",
+      "bytes": 26684,
+      "size": [
+       242,
+       305
+      ],
+      "offset": [
+       -8,
+       -2
+      ],
+      "baseSize": [
+       197,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/cape-hero/puppy-legendary.webp",
+      "bytes": 28654,
+      "size": [
+       254,
+       331
+      ],
+      "offset": [
+       -1,
+       0
+      ],
+      "baseSize": [
+       235,
+       330
+      ]
+     }
+    },
+    "kitten": {
+     "baby": {
+      "file": "wardrobe/dressed/cape-hero/kitten-baby.webp",
+      "bytes": 31562,
+      "size": [
+       289,
+       330
+      ],
+      "offset": [
+       -26,
+       0
+      ],
+      "baseSize": [
+       242,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/cape-hero/kitten-young.webp",
+      "bytes": 27288,
+      "size": [
+       245,
+       304
+      ],
+      "offset": [
+       -11,
+       0
+      ],
+      "baseSize": [
+       217,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/cape-hero/kitten-teen.webp",
+      "bytes": 24478,
+      "size": [
+       230,
+       301
+      ],
+      "offset": [
+       -2,
+       0
+      ],
+      "baseSize": [
+       220,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/cape-hero/kitten-adult.webp",
+      "bytes": 25794,
+      "size": [
+       249,
+       306
+      ],
+      "offset": [
+       -12,
+       -2
+      ],
+      "baseSize": [
+       219,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/cape-hero/kitten-legendary.webp",
+      "bytes": 24358,
+      "size": [
+       299,
+       349
+      ],
+      "offset": [
+       -7,
+       -9
+      ],
+      "baseSize": [
+       263,
+       330
+      ]
+     }
+    },
+    "bunny": {
+     "baby": {
+      "file": "wardrobe/dressed/cape-hero/bunny-baby.webp",
+      "bytes": 21942,
+      "size": [
+       248,
+       319
+      ],
+      "offset": [
+       -10,
+       0
+      ],
+      "baseSize": [
+       211,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/cape-hero/bunny-young.webp",
+      "bytes": 21598,
+      "size": [
+       244,
+       309
+      ],
+      "offset": [
+       -16,
+       0
+      ],
+      "baseSize": [
+       199,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/cape-hero/bunny-teen.webp",
+      "bytes": 19518,
+      "size": [
+       220,
+       307
+      ],
+      "offset": [
+       -19,
+       -1
+      ],
+      "baseSize": [
+       173,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/cape-hero/bunny-adult.webp",
+      "bytes": 19518,
+      "size": [
+       208,
+       305
+      ],
+      "offset": [
+       -5,
+       -1
+      ],
+      "baseSize": [
+       184,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/cape-hero/bunny-legendary.webp",
+      "bytes": 26404,
+      "size": [
+       250,
+       334
+      ],
+      "offset": [
+       0,
+       -1
+      ],
+      "baseSize": [
+       235,
+       330
+      ]
+     }
+    },
+    "panda": {
+     "baby": {
+      "file": "wardrobe/dressed/cape-hero/panda-baby.webp",
+      "bytes": 29396,
+      "size": [
+       319,
+       320
+      ],
+      "offset": [
+       -7,
+       0
+      ],
+      "baseSize": [
+       272,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/cape-hero/panda-young.webp",
+      "bytes": 29746,
+      "size": [
+       324,
+       327
+      ],
+      "offset": [
+       -29,
+       0
+      ],
+      "baseSize": [
+       236,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/cape-hero/panda-teen.webp",
+      "bytes": 27076,
+      "size": [
+       312,
+       310
+      ],
+      "offset": [
+       -29,
+       0
+      ],
+      "baseSize": [
+       214,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/cape-hero/panda-adult.webp",
+      "bytes": 26396,
+      "size": [
+       292,
+       310
+      ],
+      "offset": [
+       -8,
+       -1
+      ],
+      "baseSize": [
+       215,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/cape-hero/panda-legendary.webp",
+      "bytes": 30662,
+      "size": [
+       303,
+       334
+      ],
+      "offset": [
+       -1,
+       -2
+      ],
+      "baseSize": [
+       257,
+       330
+      ]
+     }
+    },
+    "dragon": {
+     "baby": {
+      "file": "wardrobe/dressed/cape-hero/dragon-baby.webp",
+      "bytes": 29258,
+      "size": [
+       268,
+       302
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       257,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/cape-hero/dragon-young.webp",
+      "bytes": 30584,
+      "size": [
+       255,
+       302
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       255,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/cape-hero/dragon-teen.webp",
+      "bytes": 31270,
+      "size": [
+       257,
+       301
+      ],
+      "offset": [
+       -4,
+       0
+      ],
+      "baseSize": [
+       253,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/cape-hero/dragon-adult.webp",
+      "bytes": 29406,
+      "size": [
+       240,
+       302
+      ],
+      "offset": [
+       -1,
+       0
+      ],
+      "baseSize": [
+       209,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/cape-hero/dragon-legendary.webp",
+      "bytes": 23388,
+      "size": [
+       224,
+       247
+      ],
+      "offset": [
+       -4,
+       -2
+      ],
+      "baseSize": [
+       216,
+       240
+      ]
+     }
+    }
+   },
+   "available": 25,
+   "pending": 0
+  },
+  {
+   "id": "back-wings-angel",
+   "name": "Angel Wings",
+   "category": "accessories",
+   "rarity": "Epic",
+   "unlock": {
+    "type": "achievement",
+    "id": "perfect_2",
+    "title": "Always on time"
+   },
+   "slot": "back",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/accessories/back-wings-angel.webp",
+   "bytes": 20610,
+   "size": [
+    320,
+    169
+   ],
+   "layer": "behind",
+   "notes": "Drawn behind the pet.",
+   "anchorItem": "back_wings_angel"
+  },
+  {
+   "id": "back-wings-dragon",
+   "name": "Dragon Wings",
+   "category": "accessories",
+   "rarity": "Legendary",
+   "unlock": {
+    "type": "stage",
+    "stage": "legendary",
+    "xp": 5000
+   },
+   "slot": "back",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/accessories/back-wings-dragon.webp",
+   "bytes": 21964,
+   "size": [
+    320,
+    162
+   ],
+   "layer": "behind",
+   "notes": "Drawn behind the pet.",
+   "anchorItem": "back_wings_dragon"
+  },
+  {
+   "id": "neck-necklace",
+   "name": "Gem Necklace",
+   "category": "accessories",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "achievement",
+    "id": "deal_1",
+    "title": "First deal closed"
+   },
+   "slot": "neck",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/accessories/neck-necklace.webp",
+   "bytes": 24980,
+   "size": [
+    262,
+    258
+   ],
+   "layer": "front",
+   "notes": "Fish: lifted onto the belly (speciesOverrides).",
+   "anchorItem": "neck_necklace"
+  },
+  {
+   "id": "neck-medal",
+   "name": "Gold Medal",
+   "category": "accessories",
+   "rarity": "Epic",
+   "unlock": {
+    "type": "achievement",
+    "id": "weekly_top",
+    "title": "Weekly champion"
+   },
+   "slot": "neck",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/accessories/neck-medal.webp",
+   "bytes": 23384,
+   "size": [
+    170,
+    283
+   ],
+   "layer": "front",
+   "notes": "Fish: lifted onto the belly (speciesOverrides).",
+   "anchorItem": "neck_medal"
+  },
+  {
+   "id": "aura-golden",
+   "name": "Golden Aura",
+   "category": "effects",
+   "rarity": "Legendary",
+   "unlock": {
+    "type": "stage",
+    "stage": "legendary",
+    "xp": 5000
+   },
+   "slot": "aura",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/accessories/aura-golden.webp",
+   "bytes": 25054,
+   "size": [
+    276,
+    256
+   ],
+   "layer": "behind",
+   "notes": "Legendary glow, drawn behind the pet.",
+   "anchorItem": "aura_golden"
+  },
+  {
+   "id": "fish-goggles",
+   "name": "Swim Goggles",
+   "category": "accessories",
+   "rarity": "Uncommon",
+   "unlock": {
+    "type": "achievement",
+    "id": "level_5",
+    "title": "Level 5"
+   },
+   "slot": "eyes",
+   "fits": [
+    "fish"
+   ],
+   "file": "wardrobe/fish/fish-goggles.webp",
+   "bytes": 23402,
+   "size": [
+    320,
+    152
+   ],
+   "layer": "front",
+   "notes": "Fish-friendly alternative.",
+   "anchorItem": "fish_goggles"
+  },
+  {
+   "id": "fish-tophat",
+   "name": "Tiny Top Hat",
+   "category": "hats",
+   "rarity": "Common",
+   "unlock": {
+    "type": "default",
+    "note": "Owned from the start"
+   },
+   "slot": "head",
+   "fits": [
+    "fish"
+   ],
+   "file": "wardrobe/fish/fish-top-hat.webp",
+   "bytes": 23238,
+   "size": [
+    231,
+    189
+   ],
+   "layer": "front",
+   "notes": "Fish-friendly alternative.",
+   "anchorItem": "fish_tophat"
+  },
+  {
+   "id": "fish-bowtie",
+   "name": "Fish Bow Tie",
+   "category": "accessories",
+   "rarity": "Uncommon",
+   "unlock": {
+    "type": "achievement",
+    "id": "meetings_5",
+    "title": "Meeting master"
+   },
+   "slot": "neck",
+   "fits": [
+    "fish"
+   ],
+   "file": "wardrobe/fish/fish-bow-tie.webp",
+   "bytes": 16254,
+   "size": [
+    212,
+    130
+   ],
+   "layer": "front",
+   "notes": "Fish-friendly alternative.",
+   "anchorItem": "fish_bowtie"
+  },
+  {
+   "id": "fish-bubblecrown",
+   "name": "Bubble Crown",
+   "category": "hats",
+   "rarity": "Epic",
+   "unlock": {
+    "type": "stage",
+    "stage": "adult",
+    "xp": 2500
+   },
+   "slot": "head",
+   "fits": [
+    "fish"
+   ],
+   "file": "wardrobe/fish/fish-bubble-crown.webp",
+   "bytes": 24634,
+   "size": [
+    303,
+    219
+   ],
+   "layer": "front",
+   "notes": "Fish-friendly alternative.",
+   "anchorItem": "fish_bubblecrown"
+  },
+  {
+   "id": "outfit-hoodie",
+   "name": "Cosy Hoodie",
+   "category": "clothing",
+   "rarity": "Common",
+   "unlock": {
+    "type": "default",
+    "note": "Owned from the start"
+   },
+   "slot": "body",
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "layer": "pet",
+   "notes": "Dressed version of the pet: the file replaces the base pet image when equipped. Only one body outfit at a time. Accessories still layer from anchors.json.",
+   "type": "dressed",
+   "files": {
+    "puppy": {
+     "baby": {
+      "file": "wardrobe/dressed/hoodie/puppy-baby.webp",
+      "bytes": 18354,
+      "size": [
+       222,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/hoodie/puppy-young.webp",
+      "bytes": 19270,
+      "size": [
+       210,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/hoodie/puppy-teen.webp",
+      "bytes": 18242,
+      "size": [
+       193,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/hoodie/puppy-adult.webp",
+      "bytes": 19086,
+      "size": [
+       197,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/hoodie/puppy-legendary.webp",
+      "bytes": 25768,
+      "size": [
+       235,
+       330
+      ]
+     }
+    },
+    "kitten": {
+     "baby": {
+      "file": "wardrobe/dressed/hoodie/kitten-baby.webp",
+      "bytes": 20436,
+      "size": [
+       242,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/hoodie/kitten-young.webp",
+      "bytes": 20336,
+      "size": [
+       217,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/hoodie/kitten-teen.webp",
+      "bytes": 19522,
+      "size": [
+       220,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/hoodie/kitten-adult.webp",
+      "bytes": 19542,
+      "size": [
+       219,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/hoodie/kitten-legendary.webp",
+      "bytes": 25362,
+      "size": [
+       263,
+       330
+      ]
+     }
+    },
+    "bunny": {
+     "baby": {
+      "file": "wardrobe/dressed/hoodie/bunny-baby.webp",
+      "bytes": 10376,
+      "size": [
+       211,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/hoodie/bunny-young.webp",
+      "bytes": 15176,
+      "size": [
+       199,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/hoodie/bunny-teen.webp",
+      "bytes": 14178,
+      "size": [
+       173,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/hoodie/bunny-adult.webp",
+      "bytes": 15124,
+      "size": [
+       184,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/hoodie/bunny-legendary.webp",
+      "bytes": 24838,
+      "size": [
+       235,
+       330
+      ]
+     }
+    },
+    "panda": {
+     "baby": {
+      "file": "wardrobe/dressed/hoodie/panda-baby.webp",
+      "bytes": 19972,
+      "size": [
+       272,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/hoodie/panda-young.webp",
+      "bytes": 19576,
+      "size": [
+       236,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/hoodie/panda-teen.webp",
+      "bytes": 19084,
+      "size": [
+       214,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/hoodie/panda-adult.webp",
+      "bytes": 20020,
+      "size": [
+       215,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/hoodie/panda-legendary.webp",
+      "bytes": 28706,
+      "size": [
+       257,
+       330
+      ]
+     }
+    },
+    "dragon": {
+     "baby": {
+      "file": "wardrobe/dressed/hoodie/dragon-baby.webp",
+      "bytes": 23298,
+      "size": [
+       257,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/hoodie/dragon-young.webp",
+      "bytes": 23766,
+      "size": [
+       255,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/hoodie/dragon-teen.webp",
+      "bytes": 25608,
+      "size": [
+       253,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/hoodie/dragon-adult.webp",
+      "bytes": 17738,
+      "size": [
+       217,
+       306
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       209,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/hoodie/dragon-legendary.webp",
+      "bytes": 23118,
+      "size": [
+       216,
+       240
+      ]
+     }
+    }
+   },
+   "available": 25,
+   "pending": 0
+  },
+  {
+   "id": "outfit-suit",
+   "name": "Suit and Tie",
+   "category": "clothing",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "achievement",
+    "id": "meetings_attended_5",
+    "title": "Meeting pro"
+   },
+   "slot": "body",
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "layer": "pet",
+   "notes": "Dressed version of the pet: the file replaces the base pet image when equipped. Only one body outfit at a time. Accessories still layer from anchors.json.",
+   "type": "dressed",
+   "files": {
+    "puppy": {
+     "baby": {
+      "file": "wardrobe/dressed/suit/puppy-baby.webp",
+      "bytes": 17446,
+      "size": [
+       222,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/suit/puppy-young.webp",
+      "bytes": 19248,
+      "size": [
+       210,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/suit/puppy-teen.webp",
+      "bytes": 16858,
+      "size": [
+       193,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/suit/puppy-adult.webp",
+      "bytes": 18896,
+      "size": [
+       197,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/suit/puppy-legendary.webp",
+      "bytes": 27036,
+      "size": [
+       235,
+       330
+      ]
+     }
+    },
+    "kitten": {
+     "baby": {
+      "file": "wardrobe/dressed/suit/kitten-baby.webp",
+      "bytes": 19436,
+      "size": [
+       242,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/suit/kitten-young.webp",
+      "bytes": 19714,
+      "size": [
+       217,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/suit/kitten-teen.webp",
+      "bytes": 17894,
+      "size": [
+       220,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/suit/kitten-adult.webp",
+      "bytes": 18650,
+      "size": [
+       219,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/suit/kitten-legendary.webp",
+      "bytes": 28132,
+      "size": [
+       263,
+       330
+      ]
+     }
+    },
+    "bunny": {
+     "baby": {
+      "file": "wardrobe/dressed/suit/bunny-baby.webp",
+      "bytes": 14392,
+      "size": [
+       211,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/suit/bunny-young.webp",
+      "bytes": 14484,
+      "size": [
+       199,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/suit/bunny-teen.webp",
+      "bytes": 13028,
+      "size": [
+       173,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/suit/bunny-adult.webp",
+      "bytes": 13396,
+      "size": [
+       184,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/suit/bunny-legendary.webp",
+      "bytes": 24520,
+      "size": [
+       235,
+       330
+      ]
+     }
+    },
+    "panda": {
+     "baby": {
+      "file": "wardrobe/dressed/suit/panda-baby.webp",
+      "bytes": 17796,
+      "size": [
+       272,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/suit/panda-young.webp",
+      "bytes": 17596,
+      "size": [
+       236,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/suit/panda-teen.webp",
+      "bytes": 17336,
+      "size": [
+       214,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/suit/panda-adult.webp",
+      "bytes": 17658,
+      "size": [
+       215,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/suit/panda-legendary.webp",
+      "bytes": 25824,
+      "size": [
+       257,
+       330
+      ]
+     }
+    },
+    "dragon": {
+     "baby": {
+      "file": "wardrobe/dressed/suit/dragon-baby.webp",
+      "bytes": 21414,
+      "size": [
+       257,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/suit/dragon-young.webp",
+      "bytes": 23288,
+      "size": [
+       255,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/suit/dragon-teen.webp",
+      "bytes": 24296,
+      "size": [
+       253,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/suit/dragon-adult.webp",
+      "bytes": 23170,
+      "size": [
+       249,
+       309
+      ],
+      "offset": [
+       -16,
+       3
+      ],
+      "baseSize": [
+       209,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/suit/dragon-legendary.webp",
+      "bytes": 21866,
+      "size": [
+       216,
+       240
+      ]
+     }
+    }
+   },
+   "available": 25,
+   "pending": 0
+  },
+  {
+   "id": "outfit-jersey",
+   "name": "Sports Jersey",
+   "category": "clothing",
+   "rarity": "Uncommon",
+   "unlock": {
+    "type": "stage",
+    "stage": "young",
+    "xp": 300
+   },
+   "slot": "body",
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "layer": "pet",
+   "notes": "Dressed version of the pet: the file replaces the base pet image when equipped. Only one body outfit at a time. Accessories still layer from anchors.json.",
+   "type": "dressed",
+   "files": {
+    "puppy": {
+     "baby": {
+      "file": "wardrobe/dressed/jersey/puppy-baby.webp",
+      "bytes": 15528,
+      "size": [
+       250,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       222,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/jersey/puppy-young.webp",
+      "bytes": 19946,
+      "size": [
+       210,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/jersey/puppy-teen.webp",
+      "bytes": 18500,
+      "size": [
+       193,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/jersey/puppy-adult.webp",
+      "bytes": 20778,
+      "size": [
+       197,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/jersey/puppy-legendary.webp",
+      "bytes": 27788,
+      "size": [
+       235,
+       330
+      ]
+     }
+    },
+    "kitten": {
+     "baby": {
+      "file": "wardrobe/dressed/jersey/kitten-baby.webp",
+      "bytes": 17134,
+      "size": [
+       242,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/jersey/kitten-young.webp",
+      "bytes": 21476,
+      "size": [
+       217,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/jersey/kitten-teen.webp",
+      "bytes": 19546,
+      "size": [
+       220,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/jersey/kitten-adult.webp",
+      "bytes": 20572,
+      "size": [
+       219,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/jersey/kitten-legendary.webp",
+      "bytes": 22212,
+      "size": [
+       277,
+       350
+      ],
+      "offset": [
+       0,
+       -9
+      ],
+      "baseSize": [
+       263,
+       330
+      ]
+     }
+    },
+    "bunny": {
+     "baby": {
+      "file": "wardrobe/dressed/jersey/bunny-baby.webp",
+      "bytes": 19244,
+      "size": [
+       211,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/jersey/bunny-young.webp",
+      "bytes": 15860,
+      "size": [
+       199,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/jersey/bunny-teen.webp",
+      "bytes": 14386,
+      "size": [
+       173,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/jersey/bunny-adult.webp",
+      "bytes": 15568,
+      "size": [
+       184,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/jersey/bunny-legendary.webp",
+      "bytes": 25854,
+      "size": [
+       235,
+       330
+      ]
+     }
+    },
+    "panda": {
+     "baby": {
+      "file": "wardrobe/dressed/jersey/panda-baby.webp",
+      "bytes": 15506,
+      "size": [
+       278,
+       300
+      ],
+      "offset": [
+       -6,
+       0
+      ],
+      "baseSize": [
+       272,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/jersey/panda-young.webp",
+      "bytes": 20326,
+      "size": [
+       236,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/jersey/panda-teen.webp",
+      "bytes": 20212,
+      "size": [
+       214,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/jersey/panda-adult.webp",
+      "bytes": 17570,
+      "size": [
+       215,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/jersey/panda-legendary.webp",
+      "bytes": 27306,
+      "size": [
+       257,
+       330
+      ]
+     }
+    },
+    "dragon": {
+     "baby": {
+      "file": "wardrobe/dressed/jersey/dragon-baby.webp",
+      "bytes": 28506,
+      "size": [
+       257,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/jersey/dragon-young.webp",
+      "bytes": 24356,
+      "size": [
+       255,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/jersey/dragon-teen.webp",
+      "bytes": 26028,
+      "size": [
+       253,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/jersey/dragon-adult.webp",
+      "bytes": 31420,
+      "size": [
+       247,
+       304
+      ],
+      "offset": [
+       -1,
+       0
+      ],
+      "baseSize": [
+       209,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/jersey/dragon-legendary.webp",
+      "bytes": 23148,
+      "size": [
+       216,
+       240
+      ]
+     }
+    }
+   },
+   "available": 25,
+   "pending": 0
+  },
+  {
+   "id": "outfit-pajamas",
+   "name": "Striped Pajamas",
+   "category": "clothing",
+   "rarity": "Common",
+   "unlock": {
+    "type": "achievement",
+    "id": "mood_5",
+    "title": "Checked in"
+   },
+   "slot": "body",
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "layer": "pet",
+   "notes": "Dressed version of the pet: the file replaces the base pet image when equipped. Only one body outfit at a time. Accessories still layer from anchors.json.",
+   "type": "dressed",
+   "files": {
+    "puppy": {
+     "baby": {
+      "file": "wardrobe/dressed/pajamas/puppy-baby.webp",
+      "bytes": 15346,
+      "size": [
+       260,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       222,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/pajamas/puppy-young.webp",
+      "bytes": 16910,
+      "size": [
+       210,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/pajamas/puppy-teen.webp",
+      "bytes": 16476,
+      "size": [
+       193,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/pajamas/puppy-adult.webp",
+      "bytes": 17882,
+      "size": [
+       197,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/pajamas/puppy-legendary.webp",
+      "bytes": 23354,
+      "size": [
+       256,
+       347
+      ],
+      "offset": [
+       -10,
+       -8
+      ],
+      "baseSize": [
+       235,
+       330
+      ]
+     }
+    },
+    "kitten": {
+     "baby": {
+      "file": "wardrobe/dressed/pajamas/kitten-baby.webp",
+      "bytes": 16648,
+      "size": [
+       278,
+       300
+      ],
+      "offset": [
+       -36,
+       0
+      ],
+      "baseSize": [
+       242,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/pajamas/kitten-young.webp",
+      "bytes": 19580,
+      "size": [
+       217,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/pajamas/kitten-teen.webp",
+      "bytes": 17618,
+      "size": [
+       226,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       220,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/pajamas/kitten-adult.webp",
+      "bytes": 18038,
+      "size": [
+       222,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       219,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/pajamas/kitten-legendary.webp",
+      "bytes": 22244,
+      "size": [
+       273,
+       349
+      ],
+      "offset": [
+       0,
+       -9
+      ],
+      "baseSize": [
+       263,
+       330
+      ]
+     }
+    },
+    "bunny": {
+     "baby": {
+      "file": "wardrobe/dressed/pajamas/bunny-baby.webp",
+      "bytes": 14012,
+      "size": [
+       211,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/pajamas/bunny-young.webp",
+      "bytes": 14496,
+      "size": [
+       207,
+       300
+      ],
+      "offset": [
+       -8,
+       0
+      ],
+      "baseSize": [
+       199,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/pajamas/bunny-teen.webp",
+      "bytes": 13530,
+      "size": [
+       185,
+       300
+      ],
+      "offset": [
+       -12,
+       0
+      ],
+      "baseSize": [
+       173,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/pajamas/bunny-adult.webp",
+      "bytes": 15276,
+      "size": [
+       192,
+       300
+      ],
+      "offset": [
+       -5,
+       0
+      ],
+      "baseSize": [
+       184,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/pajamas/bunny-legendary.webp",
+      "bytes": 21910,
+      "size": [
+       244,
+       350
+      ],
+      "offset": [
+       0,
+       -9
+      ],
+      "baseSize": [
+       235,
+       330
+      ]
+     }
+    },
+    "panda": {
+     "baby": {
+      "file": "wardrobe/dressed/pajamas/panda-baby.webp",
+      "bytes": 14812,
+      "size": [
+       272,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/pajamas/panda-young.webp",
+      "bytes": 15484,
+      "size": [
+       236,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/pajamas/panda-teen.webp",
+      "bytes": 14632,
+      "size": [
+       214,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/pajamas/panda-adult.webp",
+      "bytes": 15850,
+      "size": [
+       215,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/pajamas/panda-legendary.webp",
+      "bytes": 24312,
+      "size": [
+       281,
+       350
+      ],
+      "offset": [
+       -7,
+       -10
+      ],
+      "baseSize": [
+       257,
+       330
+      ]
+     }
+    },
+    "dragon": {
+     "baby": {
+      "file": "wardrobe/dressed/pajamas/dragon-baby.webp",
+      "bytes": 20206,
+      "size": [
+       257,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/pajamas/dragon-young.webp",
+      "bytes": 21854,
+      "size": [
+       255,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/pajamas/dragon-teen.webp",
+      "bytes": 24134,
+      "size": [
+       280,
+       300
+      ],
+      "offset": [
+       -27,
+       0
+      ],
+      "baseSize": [
+       253,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/pajamas/dragon-adult.webp",
+      "bytes": 21756,
+      "size": [
+       230,
+       306
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       209,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/pajamas/dragon-legendary.webp",
+      "bytes": 22198,
+      "size": [
+       240,
+       262
+      ],
+      "offset": [
+       -11,
+       -11
+      ],
+      "baseSize": [
+       216,
+       240
+      ]
+     }
+    }
+   },
+   "available": 25,
+   "pending": 0
+  },
+  {
+   "id": "outfit-winter",
+   "name": "Winter Jacket",
+   "category": "clothing",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "event",
+    "id": "winter",
+    "note": "Unlocked during the winter event (December-February) once the pet is Young or later"
+   },
+   "slot": "body",
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "layer": "pet",
+   "notes": "Dressed version of the pet: the file replaces the base pet image when equipped. Only one body outfit at a time. Accessories still layer from anchors.json.",
+   "type": "dressed",
+   "files": {
+    "puppy": {
+     "baby": {
+      "file": "wardrobe/dressed/winter/puppy-baby.webp",
+      "bytes": 14630,
+      "size": [
+       222,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/winter/puppy-young.webp",
+      "bytes": 24362,
+      "size": [
+       210,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/winter/puppy-teen.webp",
+      "bytes": 24546,
+      "size": [
+       198,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       193,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/winter/puppy-adult.webp",
+      "bytes": 18328,
+      "size": [
+       204,
+       300
+      ],
+      "offset": [
+       -3,
+       0
+      ],
+      "baseSize": [
+       197,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/winter/puppy-legendary.webp",
+      "bytes": 29504,
+      "size": [
+       253,
+       348
+      ],
+      "offset": [
+       -8,
+       -8
+      ],
+      "baseSize": [
+       235,
+       330
+      ]
+     }
+    },
+    "kitten": {
+     "baby": {
+      "file": "wardrobe/dressed/winter/kitten-baby.webp",
+      "bytes": 15626,
+      "size": [
+       242,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/winter/kitten-young.webp",
+      "bytes": 25952,
+      "size": [
+       217,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/winter/kitten-teen.webp",
+      "bytes": 25264,
+      "size": [
+       231,
+       300
+      ],
+      "offset": [
+       -11,
+       0
+      ],
+      "baseSize": [
+       220,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/winter/kitten-adult.webp",
+      "bytes": 24846,
+      "size": [
+       228,
+       300
+      ],
+      "offset": [
+       -9,
+       0
+      ],
+      "baseSize": [
+       219,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/winter/kitten-legendary.webp",
+      "bytes": 21206,
+      "size": [
+       274,
+       351
+      ],
+      "offset": [
+       0,
+       -10
+      ],
+      "baseSize": [
+       263,
+       330
+      ]
+     }
+    },
+    "bunny": {
+     "baby": {
+      "file": "wardrobe/dressed/winter/bunny-baby.webp",
+      "bytes": 12338,
+      "size": [
+       211,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/winter/bunny-young.webp",
+      "bytes": 20806,
+      "size": [
+       206,
+       300
+      ],
+      "offset": [
+       -7,
+       0
+      ],
+      "baseSize": [
+       199,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/winter/bunny-teen.webp",
+      "bytes": 19638,
+      "size": [
+       186,
+       300
+      ],
+      "offset": [
+       -13,
+       0
+      ],
+      "baseSize": [
+       173,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/winter/bunny-adult.webp",
+      "bytes": 19024,
+      "size": [
+       202,
+       300
+      ],
+      "offset": [
+       -18,
+       0
+      ],
+      "baseSize": [
+       184,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/winter/bunny-legendary.webp",
+      "bytes": 27590,
+      "size": [
+       243,
+       350
+      ],
+      "offset": [
+       0,
+       -10
+      ],
+      "baseSize": [
+       235,
+       330
+      ]
+     }
+    },
+    "panda": {
+     "baby": {
+      "file": "wardrobe/dressed/winter/panda-baby.webp",
+      "bytes": 13922,
+      "size": [
+       272,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/winter/panda-young.webp",
+      "bytes": 23616,
+      "size": [
+       245,
+       300
+      ],
+      "offset": [
+       -9,
+       0
+      ],
+      "baseSize": [
+       236,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/winter/panda-teen.webp",
+      "bytes": 16360,
+      "size": [
+       249,
+       300
+      ],
+      "offset": [
+       -4,
+       0
+      ],
+      "baseSize": [
+       214,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/winter/panda-adult.webp",
+      "bytes": 25244,
+      "size": [
+       215,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/winter/panda-legendary.webp",
+      "bytes": 24238,
+      "size": [
+       285,
+       350
+      ],
+      "offset": [
+       -7,
+       -9
+      ],
+      "baseSize": [
+       257,
+       330
+      ]
+     }
+    },
+    "dragon": {
+     "baby": {
+      "file": "wardrobe/dressed/winter/dragon-baby.webp",
+      "bytes": 19182,
+      "size": [
+       257,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/winter/dragon-young.webp",
+      "bytes": 25708,
+      "size": [
+       255,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/winter/dragon-teen.webp",
+      "bytes": 27388,
+      "size": [
+       253,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/winter/dragon-adult.webp",
+      "bytes": 21144,
+      "size": [
+       236,
+       301
+      ],
+      "offset": [
+       -1,
+       0
+      ],
+      "baseSize": [
+       209,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/winter/dragon-legendary.webp",
+      "bytes": 20374,
+      "size": [
+       237,
+       263
+      ],
+      "offset": [
+       -10,
+       -11
+      ],
+      "baseSize": [
+       216,
+       240
+      ]
+     }
+    }
+   },
+   "available": 25,
+   "pending": 0
+  },
+  {
+   "id": "outfit-superhero",
+   "name": "Superhero Costume",
+   "category": "clothing",
+   "rarity": "Epic",
+   "unlock": {
+    "type": "achievement",
+    "id": "outreach_10",
+    "title": "Target crusher"
+   },
+   "slot": "body",
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "layer": "pet",
+   "notes": "Dressed version of the pet: the file replaces the base pet image when equipped. Only one body outfit at a time. Accessories still layer from anchors.json.",
+   "type": "dressed",
+   "files": {
+    "puppy": {
+     "baby": {
+      "file": "wardrobe/dressed/superhero/puppy-baby.webp",
+      "bytes": 15948,
+      "size": [
+       222,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/superhero/puppy-young.webp",
+      "bytes": 18766,
+      "size": [
+       219,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       210,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/superhero/puppy-teen.webp",
+      "bytes": 18040,
+      "size": [
+       197,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       193,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/superhero/puppy-adult.webp",
+      "bytes": 18764,
+      "size": [
+       203,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       197,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/superhero/puppy-legendary.webp",
+      "bytes": 22386,
+      "size": [
+       255,
+       348
+      ],
+      "offset": [
+       -3,
+       -8
+      ],
+      "baseSize": [
+       235,
+       330
+      ]
+     }
+    },
+    "kitten": {
+     "baby": {
+      "file": "wardrobe/dressed/superhero/kitten-baby.webp",
+      "bytes": 18790,
+      "size": [
+       242,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/superhero/kitten-young.webp",
+      "bytes": 19446,
+      "size": [
+       217,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/superhero/kitten-teen.webp",
+      "bytes": 18380,
+      "size": [
+       220,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/superhero/kitten-adult.webp",
+      "bytes": 19016,
+      "size": [
+       222,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       219,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/superhero/kitten-legendary.webp",
+      "bytes": 22804,
+      "size": [
+       282,
+       349
+      ],
+      "offset": [
+       0,
+       -9
+      ],
+      "baseSize": [
+       263,
+       330
+      ]
+     }
+    },
+    "bunny": {
+     "baby": {
+      "file": "wardrobe/dressed/superhero/bunny-baby.webp",
+      "bytes": 15014,
+      "size": [
+       211,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/superhero/bunny-young.webp",
+      "bytes": 14514,
+      "size": [
+       206,
+       300
+      ],
+      "offset": [
+       -7,
+       0
+      ],
+      "baseSize": [
+       199,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/superhero/bunny-teen.webp",
+      "bytes": 14266,
+      "size": [
+       176,
+       300
+      ],
+      "offset": [
+       -3,
+       0
+      ],
+      "baseSize": [
+       173,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/superhero/bunny-adult.webp",
+      "bytes": 14498,
+      "size": [
+       184,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/superhero/bunny-legendary.webp",
+      "bytes": 20292,
+      "size": [
+       247,
+       350
+      ],
+      "offset": [
+       -1,
+       -9
+      ],
+      "baseSize": [
+       235,
+       330
+      ]
+     }
+    },
+    "panda": {
+     "baby": {
+      "file": "wardrobe/dressed/superhero/panda-baby.webp",
+      "bytes": 15192,
+      "size": [
+       274,
+       300
+      ],
+      "offset": [
+       -2,
+       0
+      ],
+      "baseSize": [
+       272,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/superhero/panda-young.webp",
+      "bytes": 17716,
+      "size": [
+       236,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/superhero/panda-teen.webp",
+      "bytes": 18626,
+      "size": [
+       282,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       214,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/superhero/panda-adult.webp",
+      "bytes": 17216,
+      "size": [
+       215,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/superhero/panda-legendary.webp",
+      "bytes": 23440,
+      "size": [
+       276,
+       350
+      ],
+      "offset": [
+       -9,
+       -9
+      ],
+      "baseSize": [
+       257,
+       330
+      ]
+     }
+    },
+    "dragon": {
+     "baby": {
+      "file": "wardrobe/dressed/superhero/dragon-baby.webp",
+      "bytes": 21016,
+      "size": [
+       257,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/superhero/dragon-young.webp",
+      "bytes": 23046,
+      "size": [
+       255,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/superhero/dragon-teen.webp",
+      "bytes": 24168,
+      "size": [
+       253,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/superhero/dragon-adult.webp",
+      "bytes": 22546,
+      "size": [
+       235,
+       306
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       209,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/superhero/dragon-legendary.webp",
+      "bytes": 20416,
+      "size": [
+       237,
+       262
+      ],
+      "offset": [
+       -10,
+       -10
+      ],
+      "baseSize": [
+       216,
+       240
+      ]
+     }
+    }
+   },
+   "available": 25,
+   "pending": 0
+  },
+  {
+   "id": "outfit-christmas",
+   "name": "Christmas Outfit",
+   "category": "clothing",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "event",
+    "id": "christmas",
+    "note": "Unlocked during the December holiday event"
+   },
+   "slot": "body",
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "layer": "pet",
+   "notes": "Dressed version of the pet: the file replaces the base pet image when equipped. Only one body outfit at a time. Accessories still layer from anchors.json.",
+   "type": "dressed",
+   "files": {
+    "puppy": {
+     "baby": {
+      "file": "wardrobe/dressed/christmas/puppy-baby.webp",
+      "bytes": 15452,
+      "size": [
+       256,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       222,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/christmas/puppy-young.webp",
+      "bytes": 17146,
+      "size": [
+       218,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       210,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/christmas/puppy-teen.webp",
+      "bytes": 16708,
+      "size": [
+       193,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/christmas/puppy-adult.webp",
+      "bytes": 17934,
+      "size": [
+       197,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/christmas/puppy-legendary.webp",
+      "bytes": 17620,
+      "size": [
+       255,
+       348
+      ],
+      "offset": [
+       -10,
+       -9
+      ],
+      "baseSize": [
+       235,
+       330
+      ]
+     }
+    },
+    "kitten": {
+     "baby": {
+      "file": "wardrobe/dressed/christmas/kitten-baby.webp",
+      "bytes": 16382,
+      "size": [
+       242,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/christmas/kitten-young.webp",
+      "bytes": 17620,
+      "size": [
+       217,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/christmas/kitten-teen.webp",
+      "bytes": 18272,
+      "size": [
+       233,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       220,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/christmas/kitten-adult.webp",
+      "bytes": 17884,
+      "size": [
+       228,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       219,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/christmas/kitten-legendary.webp",
+      "bytes": 18162,
+      "size": [
+       282,
+       350
+      ],
+      "offset": [
+       -10,
+       -10
+      ],
+      "baseSize": [
+       263,
+       330
+      ]
+     }
+    },
+    "bunny": {
+     "baby": {
+      "file": "wardrobe/dressed/christmas/bunny-baby.webp",
+      "bytes": 13622,
+      "size": [
+       211,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/christmas/bunny-young.webp",
+      "bytes": 14176,
+      "size": [
+       205,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       199,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/christmas/bunny-teen.webp",
+      "bytes": 13102,
+      "size": [
+       183,
+       300
+      ],
+      "offset": [
+       -10,
+       0
+      ],
+      "baseSize": [
+       173,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/christmas/bunny-adult.webp",
+      "bytes": 13668,
+      "size": [
+       194,
+       300
+      ],
+      "offset": [
+       -10,
+       0
+      ],
+      "baseSize": [
+       184,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/christmas/bunny-legendary.webp",
+      "bytes": 20402,
+      "size": [
+       245,
+       350
+      ],
+      "offset": [
+       0,
+       -10
+      ],
+      "baseSize": [
+       235,
+       330
+      ]
+     }
+    },
+    "panda": {
+     "baby": {
+      "file": "wardrobe/dressed/christmas/panda-baby.webp",
+      "bytes": 15198,
+      "size": [
+       272,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/christmas/panda-young.webp",
+      "bytes": 17418,
+      "size": [
+       257,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       236,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/christmas/panda-teen.webp",
+      "bytes": 16908,
+      "size": [
+       241,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       214,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/christmas/panda-adult.webp",
+      "bytes": 17480,
+      "size": [
+       242,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       215,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/christmas/panda-legendary.webp",
+      "bytes": 19772,
+      "size": [
+       257,
+       350
+      ],
+      "offset": [
+       0,
+       -10
+      ],
+      "baseSize": [
+       257,
+       330
+      ]
+     }
+    },
+    "dragon": {
+     "baby": {
+      "file": "wardrobe/dressed/christmas/dragon-baby.webp",
+      "bytes": 19572,
+      "size": [
+       257,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/christmas/dragon-young.webp",
+      "bytes": 21704,
+      "size": [
+       255,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/christmas/dragon-teen.webp",
+      "bytes": 22588,
+      "size": [
+       253,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/christmas/dragon-adult.webp",
+      "bytes": 22802,
+      "size": [
+       231,
+       311
+      ],
+      "offset": [
+       -1,
+       0
+      ],
+      "baseSize": [
+       209,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/christmas/dragon-legendary.webp",
+      "bytes": 19122,
+      "size": [
+       232,
+       262
+      ],
+      "offset": [
+       -7,
+       -11
+      ],
+      "baseSize": [
+       216,
+       240
+      ]
+     }
+    }
+   },
+   "available": 25,
+   "pending": 0
+  },
+  {
+   "id": "outfit-royal",
+   "name": "Royal Robe",
+   "category": "clothing",
+   "rarity": "Legendary",
+   "unlock": {
+    "type": "stage",
+    "stage": "legendary",
+    "xp": 5000
+   },
+   "slot": "body",
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "layer": "pet",
+   "notes": "Dressed version of the pet: the file replaces the base pet image when equipped. Only one body outfit at a time. Accessories still layer from anchors.json.",
+   "type": "dressed",
+   "files": {
+    "puppy": {
+     "baby": {
+      "file": "wardrobe/dressed/royal/puppy-baby.webp",
+      "bytes": 22478,
+      "size": [
+       222,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/royal/puppy-young.webp",
+      "bytes": 22986,
+      "size": [
+       210,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/royal/puppy-teen.webp",
+      "bytes": 21146,
+      "size": [
+       193,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/royal/puppy-adult.webp",
+      "bytes": 23100,
+      "size": [
+       197,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/royal/puppy-legendary.webp",
+      "bytes": 29934,
+      "size": [
+       235,
+       330
+      ]
+     }
+    },
+    "kitten": {
+     "baby": {
+      "file": "wardrobe/dressed/royal/kitten-baby.webp",
+      "bytes": 23826,
+      "size": [
+       242,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/royal/kitten-young.webp",
+      "bytes": 23692,
+      "size": [
+       217,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/royal/kitten-teen.webp",
+      "bytes": 22456,
+      "size": [
+       220,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/royal/kitten-adult.webp",
+      "bytes": 23286,
+      "size": [
+       219,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/royal/kitten-legendary.webp",
+      "bytes": 22574,
+      "size": [
+       266,
+       349
+      ],
+      "offset": [
+       0,
+       -9
+      ],
+      "baseSize": [
+       263,
+       330
+      ]
+     }
+    },
+    "bunny": {
+     "baby": {
+      "file": "wardrobe/dressed/royal/bunny-baby.webp",
+      "bytes": 17794,
+      "size": [
+       211,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/royal/bunny-young.webp",
+      "bytes": 18294,
+      "size": [
+       199,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/royal/bunny-teen.webp",
+      "bytes": 17250,
+      "size": [
+       173,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/royal/bunny-adult.webp",
+      "bytes": 18000,
+      "size": [
+       184,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/royal/bunny-legendary.webp",
+      "bytes": 28950,
+      "size": [
+       235,
+       330
+      ]
+     }
+    },
+    "panda": {
+     "baby": {
+      "file": "wardrobe/dressed/royal/panda-baby.webp",
+      "bytes": 22498,
+      "size": [
+       272,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/royal/panda-young.webp",
+      "bytes": 24538,
+      "size": [
+       236,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/royal/panda-teen.webp",
+      "bytes": 24316,
+      "size": [
+       214,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/royal/panda-adult.webp",
+      "bytes": 24292,
+      "size": [
+       215,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/royal/panda-legendary.webp",
+      "bytes": 32398,
+      "size": [
+       257,
+       330
+      ]
+     }
+    },
+    "dragon": {
+     "baby": {
+      "file": "wardrobe/dressed/royal/dragon-baby.webp",
+      "bytes": 24024,
+      "size": [
+       257,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/royal/dragon-young.webp",
+      "bytes": 25928,
+      "size": [
+       255,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/royal/dragon-teen.webp",
+      "bytes": 26200,
+      "size": [
+       253,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/royal/dragon-adult.webp",
+      "bytes": 18226,
+      "size": [
+       213,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       209,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/royal/dragon-legendary.webp",
+      "bytes": 22954,
+      "size": [
+       216,
+       240
+      ]
+     }
+    }
+   },
+   "available": 25,
+   "pending": 0
+  },
+  {
+   "id": "admin-diamond-crown",
+   "name": "Diamond Crown",
+   "category": "hats",
+   "rarity": "Exclusive",
+   "unlock": {
+    "type": "admin",
+    "note": "Admin only"
+   },
+   "slot": "head",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/admin/admin-diamond-crown.webp",
+   "bytes": 24934,
+   "size": [
+    285,
+    197
+   ],
+   "layer": "front",
+   "adminOnly": true,
+   "notes": "Admin-exclusive.",
+   "anchorItem": "hat_crown_diamond"
+  },
+  {
+   "id": "admin-golden-wings",
+   "name": "Legendary Golden Wings",
+   "category": "accessories",
+   "rarity": "Exclusive",
+   "unlock": {
+    "type": "admin",
+    "note": "Admin only"
+   },
+   "slot": "back",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/admin/admin-golden-wings.webp",
+   "bytes": 25282,
+   "size": [
+    320,
+    242
+   ],
+   "layer": "behind",
+   "adminOnly": true,
+   "notes": "Admin-exclusive.",
+   "anchorItem": "back_wings_golden"
+  },
+  {
+   "id": "admin-royal-cape",
+   "name": "Royal Cape",
+   "category": "clothing",
+   "rarity": "Exclusive",
+   "unlock": {
+    "type": "admin",
+    "note": "Admin only"
+   },
+   "slot": "body",
+   "fits": [
+    "puppy",
+    "kitten",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "layer": "pet",
+   "adminOnly": true,
+   "notes": "Dressed version of the pet: the file replaces the base pet image when equipped. Only one body outfit at a time. Accessories still layer from anchors.json. Admin-exclusive.",
+   "z": -1,
+   "type": "dressed",
+   "files": {
+    "puppy": {
+     "baby": {
+      "file": "wardrobe/dressed/cape-royal/puppy-baby.webp",
+      "bytes": 24690,
+      "size": [
+       259,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       222,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/cape-royal/puppy-young.webp",
+      "bytes": 24208,
+      "size": [
+       247,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       210,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/cape-royal/puppy-teen.webp",
+      "bytes": 23448,
+      "size": [
+       226,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       193,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/cape-royal/puppy-adult.webp",
+      "bytes": 24372,
+      "size": [
+       219,
+       300
+      ],
+      "offset": [
+       -7,
+       0
+      ],
+      "baseSize": [
+       197,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/cape-royal/puppy-legendary.webp",
+      "bytes": 22406,
+      "size": [
+       270,
+       348
+      ],
+      "offset": [
+       -12,
+       -8
+      ],
+      "baseSize": [
+       235,
+       330
+      ]
+     }
+    },
+    "kitten": {
+     "baby": {
+      "file": "wardrobe/dressed/cape-royal/kitten-baby.webp",
+      "bytes": 24524,
+      "size": [
+       256,
+       300
+      ],
+      "offset": [
+       -7,
+       0
+      ],
+      "baseSize": [
+       242,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/cape-royal/kitten-young.webp",
+      "bytes": 24472,
+      "size": [
+       233,
+       300
+      ],
+      "offset": [
+       -11,
+       0
+      ],
+      "baseSize": [
+       217,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/cape-royal/kitten-teen.webp",
+      "bytes": 21602,
+      "size": [
+       234,
+       300
+      ],
+      "offset": [
+       -5,
+       0
+      ],
+      "baseSize": [
+       220,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/cape-royal/kitten-adult.webp",
+      "bytes": 24728,
+      "size": [
+       262,
+       300
+      ],
+      "offset": [
+       -31,
+       0
+      ],
+      "baseSize": [
+       219,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/cape-royal/kitten-legendary.webp",
+      "bytes": 24528,
+      "size": [
+       305,
+       350
+      ],
+      "offset": [
+       -11,
+       -10
+      ],
+      "baseSize": [
+       263,
+       330
+      ]
+     }
+    },
+    "bunny": {
+     "baby": {
+      "file": "wardrobe/dressed/cape-royal/bunny-baby.webp",
+      "bytes": 14160,
+      "size": [
+       218,
+       300
+      ],
+      "offset": [
+       -4,
+       0
+      ],
+      "baseSize": [
+       211,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/cape-royal/bunny-young.webp",
+      "bytes": 19164,
+      "size": [
+       202,
+       300
+      ],
+      "offset": [
+       -3,
+       0
+      ],
+      "baseSize": [
+       199,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/cape-royal/bunny-teen.webp",
+      "bytes": 20234,
+      "size": [
+       185,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       173,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/cape-royal/bunny-adult.webp",
+      "bytes": 14564,
+      "size": [
+       204,
+       300
+      ],
+      "offset": [
+       -11,
+       0
+      ],
+      "baseSize": [
+       184,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/cape-royal/bunny-legendary.webp",
+      "bytes": 21504,
+      "size": [
+       244,
+       350
+      ],
+      "offset": [
+       0,
+       -9
+      ],
+      "baseSize": [
+       235,
+       330
+      ]
+     }
+    },
+    "panda": {
+     "baby": {
+      "file": "wardrobe/dressed/cape-royal/panda-baby.webp",
+      "bytes": 16118,
+      "size": [
+       287,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       272,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/cape-royal/panda-young.webp",
+      "bytes": 16420,
+      "size": [
+       254,
+       300
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       236,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/cape-royal/panda-teen.webp",
+      "bytes": 16904,
+      "size": [
+       245,
+       300
+      ],
+      "offset": [
+       -5,
+       0
+      ],
+      "baseSize": [
+       214,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/cape-royal/panda-adult.webp",
+      "bytes": 16434,
+      "size": [
+       241,
+       300
+      ],
+      "offset": [
+       -13,
+       0
+      ],
+      "baseSize": [
+       215,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/cape-royal/panda-legendary.webp",
+      "bytes": 23552,
+      "size": [
+       301,
+       350
+      ],
+      "offset": [
+       -7,
+       -9
+      ],
+      "baseSize": [
+       257,
+       330
+      ]
+     }
+    },
+    "dragon": {
+     "baby": {
+      "file": "wardrobe/dressed/cape-royal/dragon-baby.webp",
+      "bytes": 19608,
+      "size": [
+       257,
+       300
+      ]
+     },
+     "young": {
+      "file": "wardrobe/dressed/cape-royal/dragon-young.webp",
+      "bytes": 22430,
+      "size": [
+       255,
+       300
+      ]
+     },
+     "teen": {
+      "file": "wardrobe/dressed/cape-royal/dragon-teen.webp",
+      "bytes": 22694,
+      "size": [
+       253,
+       300
+      ]
+     },
+     "adult": {
+      "file": "wardrobe/dressed/cape-royal/dragon-adult.webp",
+      "bytes": 21832,
+      "size": [
+       234,
+       301
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "baseSize": [
+       209,
+       300
+      ]
+     },
+     "legendary": {
+      "file": "wardrobe/dressed/cape-royal/dragon-legendary.webp",
+      "bytes": 19454,
+      "size": [
+       233,
+       261
+      ],
+      "offset": [
+       -8,
+       -10
+      ],
+      "baseSize": [
+       216,
+       240
+      ]
+     }
+    }
+   },
+   "available": 25,
+   "pending": 0
+  },
+  {
+   "id": "admin-fire-aura",
+   "name": "Fire Aura",
+   "category": "effects",
+   "rarity": "Exclusive",
+   "unlock": {
+    "type": "admin",
+    "note": "Admin only"
+   },
+   "slot": "aura",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/admin/admin-fire-aura.webp",
+   "bytes": 25598,
+   "size": [
+    237,
+    240
+   ],
+   "layer": "behind",
+   "adminOnly": true,
+   "notes": "Admin-exclusive.",
+   "anchorItem": "aura_fire"
+  },
+  {
+   "id": "admin-lightning-aura",
+   "name": "Lightning Aura",
+   "category": "effects",
+   "rarity": "Exclusive",
+   "unlock": {
+    "type": "admin",
+    "note": "Admin only"
+   },
+   "slot": "aura",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon",
+    "lion"
+   ],
+   "file": "wardrobe/admin/admin-lightning-aura.webp",
+   "bytes": 25194,
+   "size": [
+    272,
+    270
+   ],
+   "layer": "behind",
+   "adminOnly": true,
+   "notes": "Admin-exclusive.",
+   "anchorItem": "aura_lightning"
+  },
+  {
+   "id": "room-bedroom-day",
+   "name": "Cozy Bedroom (Day)",
+   "category": "backgrounds",
+   "rarity": "Common",
+   "unlock": {
+    "type": "default",
+    "note": "Owned from the start"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-bedroom-day.webp",
+   "bytes": 69316,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "bedroom",
+   "variant": "day",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-bedroom-night",
+   "name": "Cozy Bedroom (Night)",
+   "category": "backgrounds",
+   "rarity": "Common",
+   "unlock": {
+    "type": "default",
+    "note": "Owned from the start"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-bedroom-night.webp",
+   "bytes": 49348,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "bedroom",
+   "variant": "night",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-gaming-day",
+   "name": "Gaming Room (Day)",
+   "category": "backgrounds",
+   "rarity": "Uncommon",
+   "unlock": {
+    "type": "stage",
+    "stage": "young",
+    "xp": 300
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-gaming-day.webp",
+   "bytes": 78896,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "gaming",
+   "variant": "day",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-gaming-night",
+   "name": "Gaming Room (Night)",
+   "category": "backgrounds",
+   "rarity": "Uncommon",
+   "unlock": {
+    "type": "stage",
+    "stage": "young",
+    "xp": 300
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-gaming-night.webp",
+   "bytes": 37446,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "gaming",
+   "variant": "night",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-tropical-day",
+   "name": "Tropical Island (Day)",
+   "category": "backgrounds",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "achievement",
+    "id": "streak_7",
+    "title": "7-day consistency"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-tropical-day.webp",
+   "bytes": 80828,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "tropical",
+   "variant": "day",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-tropical-night",
+   "name": "Tropical Island (Night)",
+   "category": "backgrounds",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "achievement",
+    "id": "streak_7",
+    "title": "7-day consistency"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-tropical-night.webp",
+   "bytes": 79254,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "tropical",
+   "variant": "night",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-japanese-day",
+   "name": "Japanese Garden (Day)",
+   "category": "backgrounds",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "achievement",
+    "id": "weekgoal_4",
+    "title": "Consistent closer"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-japanese-day.webp",
+   "bytes": 76272,
+   "size": [
+    896,
+    504
+   ],
+   "room": "japanese",
+   "variant": "day",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-japanese-night",
+   "name": "Japanese Garden (Night)",
+   "category": "backgrounds",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "achievement",
+    "id": "weekgoal_4",
+    "title": "Consistent closer"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-japanese-night.webp",
+   "bytes": 77554,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "japanese",
+   "variant": "night",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-space-day",
+   "name": "Space Station (Day)",
+   "category": "backgrounds",
+   "rarity": "Epic",
+   "unlock": {
+    "type": "stage",
+    "stage": "adult",
+    "xp": 2500
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-space-day.webp",
+   "bytes": 77486,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "space",
+   "variant": "day",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-space-night",
+   "name": "Space Station (Night)",
+   "category": "backgrounds",
+   "rarity": "Epic",
+   "unlock": {
+    "type": "stage",
+    "stage": "adult",
+    "xp": 2500
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-space-night.webp",
+   "bytes": 63734,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "space",
+   "variant": "night",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-castle-day",
+   "name": "Fantasy Castle (Day)",
+   "category": "backgrounds",
+   "rarity": "Epic",
+   "unlock": {
+    "type": "achievement",
+    "id": "xp_2500",
+    "title": "XP Legend"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-castle-day.webp",
+   "bytes": 80234,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "castle",
+   "variant": "day",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-castle-night",
+   "name": "Fantasy Castle (Night)",
+   "category": "backgrounds",
+   "rarity": "Epic",
+   "unlock": {
+    "type": "achievement",
+    "id": "xp_2500",
+    "title": "XP Legend"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-castle-night.webp",
+   "bytes": 76536,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "castle",
+   "variant": "night",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-dragoncave-day",
+   "name": "Dragon Cave (Day)",
+   "category": "backgrounds",
+   "rarity": "Legendary",
+   "unlock": {
+    "type": "stage",
+    "stage": "legendary",
+    "xp": 5000
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-dragoncave-day.webp",
+   "bytes": 81238,
+   "size": [
+    1216,
+    684
+   ],
+   "room": "dragoncave",
+   "variant": "day",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-dragoncave-night",
+   "name": "Dragon Cave (Night)",
+   "category": "backgrounds",
+   "rarity": "Legendary",
+   "unlock": {
+    "type": "stage",
+    "stage": "legendary",
+    "xp": 5000
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-dragoncave-night.webp",
+   "bytes": 76014,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "dragoncave",
+   "variant": "night",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-wintercabin-day",
+   "name": "Winter Cabin (Day)",
+   "category": "backgrounds",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "event",
+    "id": "winter",
+    "note": "Unlocked during the winter event"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-wintercabin-day.webp",
+   "bytes": 79126,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "wintercabin",
+   "variant": "day",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-wintercabin-night",
+   "name": "Winter Cabin (Night)",
+   "category": "backgrounds",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "event",
+    "id": "winter",
+    "note": "Unlocked during the winter event"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-wintercabin-night.webp",
+   "bytes": 65026,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "wintercabin",
+   "variant": "night",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-underwater-day",
+   "name": "Underwater World (Day)",
+   "category": "backgrounds",
+   "rarity": "Uncommon",
+   "unlock": {
+    "type": "achievement",
+    "id": "evolve_1",
+    "title": "First evolution"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-underwater-day.webp",
+   "bytes": 78586,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "underwater",
+   "variant": "day",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-underwater-night",
+   "name": "Underwater World (Night)",
+   "category": "backgrounds",
+   "rarity": "Uncommon",
+   "unlock": {
+    "type": "achievement",
+    "id": "evolve_1",
+    "title": "First evolution"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-underwater-night.webp",
+   "bytes": 80688,
+   "size": [
+    1280,
+    720
+   ],
+   "room": "underwater",
+   "variant": "night",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-throne-day",
+   "name": "Admin Throne Room (Day)",
+   "category": "backgrounds",
+   "rarity": "Exclusive",
+   "unlock": {
+    "type": "admin",
+    "note": "Admin only"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-throne-day.webp",
+   "bytes": 81212,
+   "size": [
+    1280,
+    720
+   ],
+   "adminOnly": true,
+   "notes": "Exclusive admin room.",
+   "room": "throne",
+   "variant": "day",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "room-throne-night",
+   "name": "Admin Throne Room (Night)",
+   "category": "backgrounds",
+   "rarity": "Exclusive",
+   "unlock": {
+    "type": "admin",
+    "note": "Admin only"
+   },
+   "slot": "background",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "rooms/room-throne-night.webp",
+   "bytes": 80506,
+   "size": [
+    1280,
+    720
+   ],
+   "adminOnly": true,
+   "notes": "Exclusive admin room.",
+   "room": "throne",
+   "variant": "night",
+   "cropSafeCentre": {
+    "x": 0.25,
+    "width": 0.5,
+    "note": "centre 50% of the width stays meaningful when cropped to a portrait mobile view"
+   }
+  },
+  {
+   "id": "bed-fluffy",
+   "name": "Fluffy Pet Bed",
+   "category": "beds",
+   "rarity": "Common",
+   "unlock": {
+    "type": "default",
+    "note": "Owned from the start"
+   },
+   "slot": "bed",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "props/bed-fluffy.webp",
+   "bytes": 23226,
+   "size": [
+    279,
+    196
+   ],
+   "layer": "front"
+  },
+  {
+   "id": "bed-cave",
+   "name": "Cave Pet Bed",
+   "category": "beds",
+   "rarity": "Uncommon",
+   "unlock": {
+    "type": "stage",
+    "stage": "young",
+    "xp": 300
+   },
+   "slot": "bed",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "props/bed-cave.webp",
+   "bytes": 25428,
+   "size": [
+    250,
+    223
+   ],
+   "layer": "front"
+  },
+  {
+   "id": "bed-royal",
+   "name": "Royal Pet Bed",
+   "category": "beds",
+   "rarity": "Epic",
+   "unlock": {
+    "type": "stage",
+    "stage": "adult",
+    "xp": 2500
+   },
+   "slot": "bed",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "props/bed-royal.webp",
+   "bytes": 23840,
+   "size": [
+    262,
+    183
+   ],
+   "layer": "front"
+  },
+  {
+   "id": "bowl-food",
+   "name": "Food Bowl",
+   "category": "furniture",
+   "rarity": "Common",
+   "unlock": {
+    "type": "default",
+    "note": "Owned from the start"
+   },
+   "slot": "floor",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "props/bowl-food.webp",
+   "bytes": 10148,
+   "size": [
+    158,
+    117
+   ],
+   "layer": "front"
+  },
+  {
+   "id": "bowl-water",
+   "name": "Water Bowl",
+   "category": "furniture",
+   "rarity": "Common",
+   "unlock": {
+    "type": "default",
+    "note": "Owned from the start"
+   },
+   "slot": "floor",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "props/bowl-water.webp",
+   "bytes": 8766,
+   "size": [
+    154,
+    112
+   ],
+   "layer": "front"
+  },
+  {
+   "id": "toy-ball",
+   "name": "Toy Ball",
+   "category": "toys",
+   "rarity": "Common",
+   "unlock": {
+    "type": "achievement",
+    "id": "care_10",
+    "title": "Pet carer"
+   },
+   "slot": "floor",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "props/toy-ball.webp",
+   "bytes": 19580,
+   "size": [
+    181,
+    193
+   ],
+   "layer": "front"
+  },
+  {
+   "id": "plant",
+   "name": "Potted Plant",
+   "category": "furniture",
+   "rarity": "Common",
+   "unlock": {
+    "type": "achievement",
+    "id": "pet_adopted",
+    "title": "New best friend"
+   },
+   "slot": "floor",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "props/plant.webp",
+   "bytes": 23940,
+   "size": [
+    188,
+    242
+   ],
+   "layer": "front"
+  },
+  {
+   "id": "lamp",
+   "name": "Table Lamp",
+   "category": "furniture",
+   "rarity": "Uncommon",
+   "unlock": {
+    "type": "achievement",
+    "id": "mood_5",
+    "title": "Checked in"
+   },
+   "slot": "floor",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "props/lamp.webp",
+   "bytes": 18730,
+   "size": [
+    161,
+    243
+   ],
+   "layer": "front"
+  },
+  {
+   "id": "trophy-shelf",
+   "name": "Trophy Shelf",
+   "category": "furniture",
+   "rarity": "Rare",
+   "unlock": {
+    "type": "achievement",
+    "id": "deal_1",
+    "title": "First deal closed"
+   },
+   "slot": "shelf",
+   "fits": [
+    "puppy",
+    "kitten",
+    "fish",
+    "bunny",
+    "panda",
+    "dragon"
+   ],
+   "file": "props/trophy-shelf.webp",
+   "bytes": 24424,
+   "size": [
+    320,
+    222
+   ],
+   "layer": "front"
+  }
+ ],
+ "totalBytes": 7328572,
+ "dressed": {
+  "maxEquipped": 1,
+  "exclusiveSlot": "body",
+  "lazyLoad": true,
+  "maxBytesPerFile": 35840,
+  "order": "behind-layer accessories (aura, wings) -> pet (dressed file if a body outfit is equipped, otherwise base pet art) -> front-layer accessories (neck items, eyes, head items).",
+  "pathPattern": "wardrobe/dressed/<outfit>/<species>-<stage>.webp",
+  "pending": {
+   "fallback": "base",
+   "note": "Outfit coming soon",
+   "canEquip": false,
+   "rule": "If files[species][stage] is \"pending\", do not allow equipping. If the outfit was already equipped before evolution, show the base pet art with the note \"Outfit coming soon\"."
+  },
+  "ready": 250,
+  "pendingCount": 0,
+  "fish": "Fish wears no body clothing.",
+  "canvasOffsets": "Some cape images use a larger transparent canvas so the pet keeps its original size. Draw the dressed image at offset [x, y] in base-image pixels, using its own size, without stretching it to the base size. If offset is absent, it is [0, 0]. Keep accessory anchors in the base-image coordinate system."
+ }
+}
